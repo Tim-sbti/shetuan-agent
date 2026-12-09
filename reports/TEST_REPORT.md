@@ -1,10 +1,10 @@
 # ClubPilot – Test & Validation Report
 
-- Run at: 2026-12-09T09:13:13.392Z
+- Run at: 2026-12-09T09:45:55.977Z
 - Mode: rule-based
 - Fixed "today" for the tests: 2026-12-08
 - Rules: sample-2026.12 (SAMPLE rules, not official ECA policy)
-- Result: **144/147 passed** in 2075 ms (the held-out set is reported for honesty and does not gate the build)
+- Result: **147/150 passed** in 2544 ms (the held-out set is reported for honesty and does not gate the build)
 
 | Suite | Passed | Metric |
 |---|---|---|
@@ -20,7 +20,7 @@
 | Talent network & inter-club resources | 6/6 |  |
 | Demand signals, club memory & CV | 7/7 |  |
 | Campus concierge agent (routing, guardrails, fallback) | 6/6 | routing 18/18 |
-| Platform API (profiles, applications, inbox, club pages, photos) | 17/17 |  |
+| Platform API (profiles, applications, inbox, club pages, photos) | 20/20 |  |
 | Privacy (PNC) guard | 3/3 |  |
 
 ## Request understanding (rule-based parser)
@@ -257,6 +257,9 @@ The write side of the platform called through the real /api/campus handlers: onb
 | W15 | Club page editing: intro and commitment saved, bad dates refused, roles added and removed | PASS | Recruitment ends before it starts. |
 | W16 | "Me too" counts a student once; a club response becomes a proposed event that cannot be registered yet | PASS | video: 5 -> 6 -> 6 |
 | W17 | Talent search recognises academic skills for project teammates | PASS | data: Ravi Kumar/Daniel Ong/Kai Yong; research: ; investment: Daniel Ong/Kai Yong; finance: Ravi Kumar |
+| W18 | Announcements: a member with posting rights can post, others are refused, members-only posts stay hidden from non-members, PNC is blocked | PASS | Only the president and members with posting rights can post announcements. / hidden 2 |
+| W19 | Posting rights: the committee grants and removes them; an ordinary member cannot change the rights of others | PASS | Only the president can change posting rights. / Only the president and members with posting rights can post announcements. |
+| W20 | Create a club: founder becomes president and manages it, duplicates and personal data are refused; join and leave work, a president cannot just leave | PASS | A club with this name already exists. / Please remove personal contact or ID details (phone, email, IC or card numbers) before posting. / Hand the club over to a new president before leaving. |
 
 ## Privacy (PNC) guard
 

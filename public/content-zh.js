@@ -3,6 +3,23 @@
    Data stays in English for matching and search; only what is shown changes. */
 (function (g) {
   const Z = {
+    "Research Analyst interviews this week": "本周进行研究分析师面试",
+    "Shortlisted applicants: check your inbox for your slot. Bring one stock you follow. Interviews run in the FIS room, 6–8pm.": "入围的同学请查看站内信确认面试时间，准备一只你在关注的股票。面试在 FIS 活动室进行，晚上 6–8 点。",
+    "December assignments are open": "12 月拍摄任务开放报名",
+    "Sign up for the futsal final, the Winter Concert and the stock-pitch final on the club board. First come, first served.": "五人制足球决赛、冬季音乐会和股票推介决赛的拍摄任务已在社团看板开放报名，先到先得。",
+    "Lightroom night: bring your RAW files": "Lightroom 修图夜：带上你的 RAW 文件",
+    "We will review your best 3 shots from the photowalk. Laptops recommended.": "一起点评你在摄影漫步中最好的 3 张照片，建议带笔记本电脑。",
+    "Volunteers needed for the futsal final": "五人制足球决赛招募志愿者",
+    "We need 6 ushers and 2 people for the score table on Saturday. Reply on the Join tab or message Operations.": "周六需要 6 名引导员和 2 名记分员，请在「加入」页报名或联系运营部。",
+    "Committee meeting on Friday": "周五召开干事会议",
+    "All department heads: 8pm in the sports office. Agenda: final logistics, sponsor banner, livestream crew.": "各部门负责人：晚上 8 点在体育办公室开会。议程：决赛后勤、赞助横幅、直播团队。",
+    "Case drills restart next week": "案例训练下周恢复",
+    "Weekly drills every Tuesday 7pm. New members are welcome to sit in before recruitment opens.": "每周二晚上 7 点训练，招新开始前欢迎新同学来旁听。",
+    "Member": "成员",
+    "Committee": "干事会",
+    "Runs the club": "负责社团运营",
+    "Sign up on the club page": "在社团主页报名",
+    "The club page is live. Post announcements here, open recruitment in the Club Hub and plan the first event.": "社团主页已上线。可以在这里发布公告，在社团后台开放招新，并策划第一场活动。",
     "Student-run society for markets, investing and corporate finance. Runs a research analyst programme, a stock-pitch competition and industry talks every semester.": "学生自主运营的金融社团，关注市场、投资与公司金融。每学期开展研究分析师计划、股票推介大赛和行业讲座。",
     "Research": "研究部",
     "Weekly market notes, equity research reports, stock-pitch coaching": "每周市场简报、个股研究报告、股票推介辅导",

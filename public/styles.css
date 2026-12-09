@@ -791,3 +791,25 @@ main { max-width: 1240px; padding: 6px 28px 110px; }
 @media (max-width: 1280px) { .tn-search kbd { display: none; } .tn-search { min-width: 0; } }
 @media (max-width: 1200px) { .tn-search span { display: none; } .tn-search { width: 38px; padding: 0; justify-content: center; } }
 @media (max-width: 1040px) and (min-width: 901px) { .ai-btn span { display: none; } .ai-btn { padding: 0 10px; } }
+
+/* club space: announcements, members, create a club */
+.ccard[data-href] { cursor: pointer; }
+.ann-h { display: flex; align-items: center; gap: 10px; }
+.ann-w { flex: 1; min-width: 0; }
+.ann-acts { display: flex; gap: 2px; }
+.ann-t { font-weight: 700; font-size: 16px; margin: 12px 0 4px; letter-spacing: -.01em; }
+.ann-b { color: var(--text-2); line-height: 1.6; white-space: pre-wrap; }
+.ann.compact .ann-t { margin-top: 10px; font-size: 15px; }
+.ann.compact .ann-b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card:has(> .ann.pinned) { border-color: #fcd34d; box-shadow: 0 0 0 3px #fef3c7, var(--sh-1); }
+.ann-new { border: 1px dashed #c7d2fe; background: linear-gradient(180deg, #fafaff, #fff); }
+.li.mem { padding: 10px 0; }
+.nc-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.nc-side { position: sticky; top: 84px; }
+.emo-pick { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 20px; cursor: pointer; transition: transform .15s var(--ease), box-shadow .15s; }
+.emo-pick:hover { transform: translateY(-1px); }
+.emo-pick.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.col-pick { width: 30px; height: 30px; border-radius: 999px; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.col-pick.on { box-shadow: 0 0 0 2px var(--text); }
+.ic-s { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+@media (max-width: 900px) { .nc-grid, #newsGrid, #membersGrid { grid-template-columns: 1fr !important; } .nc-side { position: static; } }

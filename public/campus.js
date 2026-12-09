@@ -43,7 +43,7 @@
   const myClub = () => club(D().persona.clubId);
   const cname = (c) => (c ? (zh() ? c.zh || c.name : c.name) : '');
   const TAGS = () => Object.keys(D().labels.en);
-  const tagL = (t) => (D().labels[X().S.lang] || D().labels.en)[t] || t;
+  const tagL = (t) => (D().labels[X().S.lang] || D().labels.en)[t] || (PROG[t] ? progL(t) : t); // a few club tags reuse programme keys (e.g. business)
   const PROG = { accounting: ['Accounting', '会计'], finance: ['Finance', '金融'], business: ['Business', '商科'], cs: ['Computer Science', '计算机'], communication: ['Communication', '传媒'], design: ['Design', '设计'], engineering: ['Engineering', '工程'], chinese: ['Chinese Studies', '中文'], economics: ['Economics', '经济'], law: ['Law', '法律'] };
   const progL = (p) => (PROG[p] ? tx(PROG[p][0], PROG[p][1]) : p || '');
   const days = (iso) => X().dayDiff(iso, today());
@@ -98,6 +98,23 @@
   const api = (m, u, b) => X().api(m, u, b);
   const toast = (m) => X().toast(m);
   const pill = (txt, cls = '', icon = '') => `<span class="pill ${cls}">${icon ? I(icon, 'sm') : ''}${esc(txt)}</span>`;
+  // club space: membership and powers of the current student (the organiser view of a club acts as its committee)
+  const myMem = (cid) => (((me() || {}).clubs) || []).find((m) => m.clubId === cid && !m.to);
+  const power = (c) => { const m = myMem(c.id); const organiser = D().persona.clubId === c.id; return { m, organiser, member: !!m || organiser, canPost: organiser || !!(m && m.canPost), canManage: organiser || !!(m && m.rank === 'president') }; };
+  const RANK = { president: ['President', '社长', 'violet'], officer: ['Officer', '干部', 'info'], member: ['Member', '成员', ''] };
+  const rankPill = (m) => { const r = RANK[(m && m.rank) || 'member']; return `<span class="pill ${r[2]}">${esc(tx(r[0], r[1]))}</span>`; };
+  const agoTxt = (iso) => { const n = -days(iso); return n <= 0 ? tx('today', '今天') : tx(`${n}d ago`, `${n} 天前`); };
+  function annCard(c, a, pw, compact) {
+    const s = a.by === 'club' ? null : student(a.by);
+    const m = s && (s.clubs || []).find((x) => x.clubId === c.id);
+    const mine = s && me() && s.id === me().id;
+    const acts = !compact && (pw.canManage || mine) ? `<div class="ann-acts">${pw.canManage ? `<button class="btn sm ghost" data-c="an-pin" data-id="${c.id}" data-v="${a.id}" data-p="${a.pinned ? '' : '1'}">${I('pin', 'sm')}${esc(a.pinned ? tx('Unpin', '取消置顶') : tx('Pin', '置顶'))}</button>` : ''}<button class="btn sm ghost" data-c="an-del" data-id="${c.id}" data-v="${a.id}" aria-label="${esc(tx('Delete', '删除'))}">${I('trash', 'sm')}</button></div>` : '';
+    return `<div class="ann ${a.pinned ? 'pinned' : ''} ${compact ? 'compact' : ''}">
+      <div class="ann-h">${s ? avatar(s, 36) : tile(c)}<div class="ann-w"><div class="row" style="gap:6px;flex-wrap:wrap"><b>${esc(s ? s.name : tx('Club committee', '社团干事会'))}</b>${m ? rankPill(m) : ''}</div>
+        <div class="tiny soft">${esc(agoTxt(a.at))}${a.audience === 'members' ? ' · ' + esc(tx('members only', '仅成员可见')) : ''}</div></div>
+        ${a.pinned ? pill(tx('Pinned', '置顶'), 'warn', 'pin') : ''}${acts}</div>
+      <div class="ann-t">${esc(a.key === 'welcome' ? tx(`Welcome to ${cname(c)}!`, `欢迎来到${cname(c)}！`) : a.title)}</div><div class="ann-b">${esc(a.body)}</div></div>`;
+  }
   const tagChips = (tags) => (tags || []).map((t) => `<span class="tag">${esc(tagL(t))}</span>`).join('');
   const empty = (icon, txt, extra = '') => `<div class="card empty"><div class="big">${I(icon, 'lg')}</div><div>${esc(txt)}</div>${extra}</div>`;
   const tabs = (key, list, cur) => `<div class="tabs">${list.map(([k, l, n, ic]) => `<button class="${cur === k ? 'on' : ''}" data-c="tab" data-k="${key}" data-v="${k}">${ic ? I(ic, 'sm') : ''}${esc(l)}${n ? `<span class="n">${n}</span>` : ''}</button>`).join('')}</div>`;
@@ -217,6 +234,7 @@
     else if (path.startsWith('/ev/')) html = pageEvent(path.split('/')[2]);
     else if (path === '/add') html = pageAdd();
     else if (path === '/clubs') html = pageClubs();
+    else if (path === '/clubs/new') html = pageNewClub();
     else if (path.startsWith('/club/')) { const cid = path.split('/')[2]; if (q.tab) C.clubTab = q.tab; else if (C.lastClub !== cid) C.clubTab = 'overview'; C.lastClub = cid; html = pageClub(cid); }
     else if (path === '/opps') html = await pageOpps();
     else if (path === '/projects') html = pageProjects(q);
@@ -325,7 +343,7 @@
   /* ================================================================ */
   /* notifications + search palette                                   */
   /* ================================================================ */
-  const NICON = { registered: 'ticket', application: 'briefcase', invite: 'mail', question: 'help', collab: 'merge', wish: 'bulb', project: 'rocket', new_event: 'calendar', reminder: 'clock', welcome: 'sparkles' };
+  const NICON = { announcement: 'megaphone', registered: 'ticket', application: 'briefcase', invite: 'mail', question: 'help', collab: 'merge', wish: 'bulb', project: 'rocket', new_event: 'calendar', reminder: 'clock', welcome: 'sparkles' };
   async function loadNotif() {
     try { C.notif = await api('GET', '/api/campus/notifications'); } catch (e) { return; }
     const items = C.notif.items;
@@ -425,10 +443,10 @@
       <div id="askOut">${C.chat.length ? `<div class="card pad" style="margin-top:14px">${chatHTML(false)}</div>` : ''}</div>
       ${sh2('calendar', tx('Happening soon', '近期活动'), tx('The next two weeks on campus', '未来两周的校园'), '#/events', tx('All events', '全部活动'))}
       <div class="hscroll stagger">${soon.map(evCard).join('')}</div>
-      ${sh2('target', tx('Picked for you', '为你推荐'), tx(`Because you study ${progL(s.programme)} and want ${s.goals.map(tagL).slice(0, 2).join(' & ') || 'to explore'}`, `因为你学${progL(s.programme)}，想要${s.goals.map(tagL).slice(0, 2).join('、') || '多尝试'}`), '#/opps', tx('All opportunities', '全部机会'))}
-      ${C.match.items.length ? `<div class="grid g3 stagger">${C.match.items.map(matchCard).join('')}</div>` : empty('target', tx('No strong matches yet. Add skills and goals to your profile.', '暂时没有强匹配。补充技能和目标后再看看。'))}
       ${sh2('users', tx('Clubs you might like', '你可能喜欢的社团'), tx('Matched to your interests and skills', '按你的兴趣和技能匹配'), '#/clubs', tx('All clubs', '全部社团'))}
       <div class="hscroll stagger">${likeClubs.map((c) => clubCard(c, true)).join('')}</div>
+      ${sh2('target', tx('Picked for you', '为你推荐'), tx(`Because you study ${progL(s.programme)} and want ${s.goals.map(tagL).slice(0, 2).join(' & ') || 'to explore'}`, `因为你学${progL(s.programme)}，想要${s.goals.map(tagL).slice(0, 2).join('、') || '多尝试'}`), '#/opps', tx('All opportunities', '全部机会'))}
+      ${C.match.items.length ? `<div class="grid g3 stagger">${C.match.items.map(matchCard).join('')}</div>` : empty('target', tx('No strong matches yet. Add skills and goals to your profile.', '暂时没有强匹配。补充技能和目标后再看看。'))}
       <div class="grid g3 stagger" style="margin-top:30px">
         <div class="card pad lcard"><h3><span class="ic" style="background:#fff1f2;color:#e11d48">${I('clock', 'sm')}</span>${esc(tx('Don’t miss these', '别错过'))}</h3>${closing.length ? closing.map((x) => { const n = days(x.d); return `<a class="li" href="${x.href}"><span class="row" style="gap:10px;min-width:0">${I(kindI(x.k), 'sm')}<span class="li-t" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.t)}</span></span><span class="cd-chip ${n <= 3 ? 'bad' : ''}"><b>${n === 0 ? esc(tx('today', '今天')) : n + esc(tx('d', '天'))}</b></span></a>`; }).join('') : `<p class="muted small">${esc(tx('Nothing closing this week.', '本周没有即将截止的。'))}</p>`}</div>
         <div class="card pad lcard"><h3><span class="ic" style="background:#eef0ff;color:#4f46e5">${I('users', 'sm')}</span>${esc(tx('Your friends are going', '朋友们感兴趣'))}</h3>${friends.length ? friends.map((e) => `<a class="li" href="#/ev/${e.id}"><span style="min-width:0"><span class="li-t" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.title)}</span><span class="tiny muted">${esc(fmt(e.date))}</span></span><span class="avs">${e.interested.filter((x) => s.friends.includes(x)).slice(0, 3).map((x) => avatar(student(x), 26)).join('')}</span></a>`).join('') : `<p class="muted small">${esc(tx('No friend activity yet.', '暂无朋友动态。'))}</p>`}</div>
@@ -659,7 +677,7 @@ Register by 15 Dec: https://forms.gle/demo-fintech`;
     const rec = c.recruitment.open && c.recruitment.to >= today();
     const sel = C.compare.includes(c.id);
     const fol = (me().follows || []).includes(c.id);
-    return `<div class="card ccard">
+    return `<div class="card ccard" data-href="#/club/${c.id}">
       <a class="banner" href="#/club/${c.id}">${art(c.id, c.color)}<span class="tile" style="background:#fff">${esc(c.emoji)}</span>${rec ? `<span class="rec glass"><i></i>${esc(tx('Recruiting', '招新中'))}</span>` : ''}</a>
       <div class="body">
         <div class="row between"><a class="nm" href="#/club/${c.id}">${esc(cname(c))}</a>${fol ? pill(tx('Following', '已关注'), 'violet', 'bookmark') : ''}</div>
@@ -675,7 +693,7 @@ Register by 15 Dec: https://forms.gle/demo-fintech`;
     const q = C.clubQ.toLowerCase(); const fol = me().follows || [];
     const list = D().clubs.filter((c) => (C.clubCat === 'all' || c.category === C.clubCat) && (!C.clubFollow || fol.includes(c.id)) && (!q || `${c.name} ${c.zh} ${c.short} ${c.intro} ${c.tags.map(tagL).join(' ')}`.toLowerCase().includes(q)));
     return `
-      ${ph(tx('Club wiki', '社团百科'), tx('What each club really does, how much time it takes, when it recruits, and what past members say anonymously. Tick up to four to compare.', '每个社团实际做什么、要花多少时间、什么时候招新、往届成员的匿名评价。最多勾选四个进行对比。'))}
+      ${ph(tx('Club wiki', '社团百科'), tx('What each club really does, how much time it takes, when it recruits, and what past members say anonymously. Tick up to four to compare.', '每个社团实际做什么、要花多少时间、什么时候招新、往届成员的匿名评价。最多勾选四个进行对比。'), `<a class="btn primary" href="#/clubs/new">${I('plus', 'sm')}${esc(tx('Create a club', '新建社团'))}</a>`)}
       <div class="toolbar"><div class="row" style="gap:6px;flex:0 1 300px"><input class="input" id="clubQ" placeholder="${esc(tx('Search clubs or skills…', '搜索社团或技能…'))}" value="${esc(C.clubQ)}"><button class="btn" data-c="clubq" aria-label="Search">${I('search', 'sm')}</button></div>
         <button class="chip ${C.clubFollow ? 'sel' : ''}" data-c="clubfollow">${I('bookmark', 'sm')}${esc(tx('Following', '已关注'))} · ${fol.length}</button>
         <div class="chips">${cats.map((k) => `<button class="chip ${C.clubCat === k ? 'on' : ''}" data-c="clubcat" data-v="${k}">${esc(k === 'all' ? tx('All', '全部') : tx(CATN[k][0], CATN[k][1]))}</button>`).join('')}</div></div>
@@ -708,8 +726,11 @@ Register by 15 Dec: https://forms.gle/demo-fintech`;
     const mine = D().persona.clubId === c.id;
     const steps = String(zt(c.recruitment.process) || '').split(/\s*(?:->|→)\s*/).filter(Boolean);
     const T = C.clubTab;
+    const pw = power(c); const anns = [...(c.announcements || [])].sort((x, y) => (y.pinned - x.pinned) || y.at.localeCompare(x.at));
     let body = '';
-    if (T === 'overview') body = `<div class="grid g2" style="align-items:start"><div class="card pad"><h3>${esc(tx('What we do', '我们做什么'))}</h3><p style="margin:0;line-height:1.65;color:var(--text-2)">${esc(c.intro)}</p>
+    if (T === 'news') body = clubNews(c, pw, anns);
+    if (T === 'members') body = clubMembers(c, pw);
+    if (T === 'overview') body = `${anns.length ? `<div class="card pad" style="margin-bottom:16px"><div class="row between" style="margin-bottom:10px"><h3 class="row" style="margin:0">${I('megaphone', 'sm')}${esc(tx('Latest announcement', '最新公告'))}</h3><button class="btn sm ghost" data-c="tab" data-k="club" data-v="news">${esc(tx('All announcements', '全部公告'))}${I('chev-r', 'sm')}</button></div>${annCard(c, anns[0], pw, true)}</div>` : ''}<div class="grid g2" style="align-items:start"><div class="card pad"><h3>${esc(tx('What we do', '我们做什么'))}</h3><p style="margin:0;line-height:1.65;color:var(--text-2)">${esc(c.intro)}</p>
         <hr class="sep"><dl class="kv"><dt>${esc(tx('Time', '时间投入'))}</dt><dd>${c.commitment.hoursPerWeek}${esc(tx(' h/week', ' 小时/周'))}</dd><dt>${esc(tx('Fee', '会费'))}</dt><dd>${c.commitment.fee ? 'RM ' + c.commitment.fee : esc(tx('Free', '免费'))}</dd><dt>${esc(tx('Peak season', '忙季'))}</dt><dd>${esc(c.commitment.peak)}</dd><dt>${esc(tx('Events', '活动'))}</dt><dd>${c.commitment.eventsPerSem} ${esc(tx('per semester', '场/学期'))}</dd><dt>${esc(tx('Founded', '成立'))}</dt><dd>${c.founded}</dd></dl>
         <hr class="sep"><h3>${esc(tx('Achievements', '成就'))}</h3>${c.achievements.map((a) => `<div class="small row" style="align-items:flex-start;margin:4px 0">${I('trophy', 'sm')}<span>${esc(a)}</span></div>`).join('')}</div>
       <div class="grid" style="gap:16px"><div class="card pad"><h3>${esc(tx('Structure', '组织架构'))}</h3>${c.structure.map((d) => `<div class="li"><span><span class="li-t">${esc(d.dept)}</span><div class="tiny muted">${esc(d.duties)}</div></span><span class="pill">${d.size}</span></div>`).join('')}</div>
@@ -740,16 +761,85 @@ Register by 15 Dec: https://forms.gle/demo-fintech`;
         ${!mine ? `<button class="btn sm primary" style="margin-top:12px" data-c="collab-open" data-to="${c.id}">${I('merge', 'sm')}${esc(tx(`Propose a collaboration from ${cname(myClub())}`, `以「${cname(myClub())}」发起合作`))}</button>` : ''}</div></div>`;
     return `
       ${back('#/clubs', tx('All clubs', '全部社团'))}
-      <div class="cover big" style="margin-top:6px">${art(c.id, c.color)}<span class="emo">${esc(c.emoji)}</span><div class="ct"><div class="k">${esc(c.short)} · ${esc(tx('since ', '成立于 '))}${c.founded}${rec ? ' · ' + esc(tx('recruiting now', '正在招新')) : ''}</div><div class="h">${esc(cname(c))}</div>${zh() ? `<div class="k">${esc(c.name)}</div>` : ''}</div></div>
+      <div class="cover big" style="margin-top:6px">${art(c.id, c.color)}<span class="emo">${esc(c.emoji)}</span><div class="ct"><div class="k">${esc(c.short)} · ${esc(tx('since ', '成立于 '))}${c.founded}${rec ? ' · ' + esc(tx('recruiting now', '正在招新')) : ''}</div><div class="h">${esc(cname(c))}</div>${zh() && c.zh && c.zh !== c.name ? `<div class="k">${esc(c.name)}</div>` : ''}</div></div>
       <div class="card strip">${[[I('users', 'sm') + c.members, tx('members', '成员')], [c.commitment.hoursPerWeek + esc(tx(' h', ' 小时')), tx('per week', '每周投入')], [c.reviews.length ? '★ ' + avg(c.reviews, 'rating') : '—', tx(`${c.reviews.length} reviews`, `${c.reviews.length} 条评价`)], [c.commitment.eventsPerSem, tx('events / semester', '场活动 / 学期')], [c.commitment.fee ? 'RM ' + c.commitment.fee : esc(tx('Free', '免费')), tx('membership', '会费')]].map(([v, l]) => `<div><b>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>
       <div class="row wrap" style="margin-top:14px">
+        ${pw.m ? `<span class="pill ok" style="height:34px;padding:0 12px">${I('check', 'sm')}${esc(tx('You are a member', '你是成员'))} · ${esc(zt(pw.m.role))}</span>` : pw.organiser ? '' : `<button class="btn primary" data-c="club-join" data-id="${c.id}">${I('user-plus', 'sm')}${esc(tx('Join club', '加入社团'))}</button>`}
+        ${pw.canPost ? `<button class="btn" data-c="tab" data-k="club" data-v="news">${I('megaphone', 'sm')}${esc(tx('Post announcement', '发布公告'))}</button>` : ''}
         <button class="btn ${fol ? 'on' : ''}" data-c="follow" data-id="${c.id}">${I('bookmark', 'sm')}${esc(fol ? tx('Following', '已关注') : tx('Follow', '关注'))}</button>
         ${rec ? `<button class="btn primary" data-c="tab" data-k="club" data-v="join">${I('briefcase', 'sm')}${esc(tx('See open roles', '查看招新职位'))}</button>` : ''}
         <button class="btn" data-c="tab" data-k="club" data-v="qa">${I('message', 'sm')}${esc(tx('Ask a question', '提问'))}</button>
         <div class="spacer"></div>${mine ? `<a class="btn" href="#/hub?tab=page">${I('edit', 'sm')}${esc(tx('Edit club page', '编辑社团主页'))}</a>` : ''}${tagChips(c.tags)}</div>
-      ${tabs('club', [['overview', tx('Overview', '概览')], ['join', tx('Join', '加入'), rec ? c.recruitment.roles.length : ''], ['reviews', tx('Reviews', '评价'), c.reviews.length], ['qa', tx('Q&A', '问答'), c.qa.length], ['resources', tx('Resources', '资源'), c.offers.length + c.needs.length]], T)}
+      ${tabs('club', [['overview', tx('Overview', '概览')], ['news', tx('Announcements', '公告'), anns.length], ['members', tx('Members', '成员'), c.members], ['join', tx('Join', '加入'), rec ? c.recruitment.roles.length : ''], ['reviews', tx('Reviews', '评价'), c.reviews.length], ['qa', tx('Q&A', '问答'), c.qa.length], ['resources', tx('Resources', '资源'), c.offers.length + c.needs.length]], T)}
       ${body}`;
   }
+
+  function clubNews(c, pw, anns) {
+    const hidden = c.hiddenNotices || 0;
+    const composer = pw.canPost ? `<div class="card pad ann-new">
+        <div class="row" style="gap:10px;margin-bottom:10px">${pw.m ? avatar(me(), 36) : tile(c)}<div><b>${esc(tx('Post an announcement', '发布公告'))}</b><div class="tiny soft">${esc(pw.m ? tx('as ', '发布身份：') + me().name : tx('as the club committee', '以社团干事会名义'))}</div></div></div>
+        <input class="input" id="an_title" maxlength="100" placeholder="${esc(tx('Title, e.g. Meeting moved to Friday', '标题，例如：例会改到周五'))}">
+        <textarea class="input" id="an_body" rows="3" maxlength="1200" style="margin-top:8px" placeholder="${esc(tx('What do members need to know?', '需要大家知道什么？'))}"></textarea>
+        <div class="row wrap" style="gap:14px;margin-top:10px"><select class="input" id="an_aud" style="width:auto"><option value="public">${esc(tx('Everyone can see', '所有人可见'))}</option><option value="members">${esc(tx('Members only', '仅成员可见'))}</option></select>
+          ${pw.canManage ? `<label class="check small"><input type="checkbox" id="an_pin">${esc(tx('Pin to top', '置顶'))}</label>` : ''}
+          <label class="check small"><input type="checkbox" id="an_notify" checked>${esc(tx('Notify members and followers', '通知成员和关注者'))}</label>
+          <div class="spacer"></div><button class="btn primary" data-c="an-post" data-id="${c.id}">${I('send', 'sm')}${esc(tx('Post', '发布'))}</button></div>
+        <p class="help" style="margin-bottom:0">${esc(tx('Announcements are shown on the club page. Do not include phone numbers, emails or ID numbers.', '公告显示在社团主页上，请勿填写电话、邮箱或证件号码。'))}</p></div>`
+      : pw.member ? `<div class="notice">${esc(tx('Only the president and members they allow can post announcements. Ask your president for posting rights.', '只有社长和获得授权的成员可以发布公告，可以请社长为你开通。'))}</div>` : '';
+    return `<div class="grid" style="grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start" id="newsGrid">
+      <div class="grid" style="gap:14px">${composer}
+        ${anns.map((a) => `<div class="card pad">${annCard(c, a, pw)}</div>`).join('') || empty('megaphone', tx('No announcements yet.', '还没有公告。'))}
+        ${hidden ? `<div class="notice">${I('users', 'sm')} ${esc(tx(`${hidden} members-only announcements. Join the club to see them.`, `还有 ${hidden} 条仅成员可见的公告，加入社团后可查看。`))}</div>` : ''}</div>
+      <div class="card pad"><h3>${esc(tx('Who can post', '谁可以发公告'))}</h3>
+        <div class="li"><span class="row" style="gap:8px">${rankPill({ rank: 'president' })}<span class="small">${esc(tx('Always, and can pin', '始终可以，并可置顶'))}</span></span></div>
+        <div class="li"><span class="row" style="gap:8px">${rankPill({ rank: 'officer' })}<span class="small">${esc(tx('Department heads', '各部门负责人'))}</span></span></div>
+        <div class="li"><span class="row" style="gap:8px">${rankPill({ rank: 'member' })}<span class="small">${esc(tx('When the president allows it', '社长授权后'))}</span></span></div>
+        ${pw.canManage ? `<button class="btn sm" style="margin-top:10px" data-c="tab" data-k="club" data-v="members">${I('users', 'sm')}${esc(tx('Manage posting rights', '管理发布权限'))}</button>` : ''}</div></div>`;
+  }
+  function clubMembers(c, pw) {
+    const ord = { president: 0, officer: 1, member: 2 };
+    const list = D().students.map((s) => ({ s, m: (s.clubs || []).find((m) => m.clubId === c.id && !m.to) })).filter((x) => x.m).sort((a, b) => ord[a.m.rank || 'member'] - ord[b.m.rank || 'member']);
+    const more = Math.max(0, (c.members || 0) - list.length);
+    return `<div class="grid" style="grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start" id="membersGrid"><div class="card pad">
+      <div class="row between" style="margin-bottom:6px"><h3 style="margin:0">${esc(tx('Members on the platform', '平台上的成员'))}</h3>${pw.m && pw.m.rank !== 'president' ? `<button class="btn sm ghost" data-c="club-leave" data-id="${c.id}">${esc(tx('Leave club', '退出社团'))}</button>` : ''}</div>
+      ${list.map(({ s, m }) => `<div class="li mem"><span class="row" style="gap:10px;min-width:0">${avatar(s, 36)}<span style="min-width:0"><span class="li-t">${esc(s.name)}${me() && s.id === me().id ? ' · ' + esc(tx('you', '你')) : ''}</span><div class="tiny muted">${esc(zt(m.role))}</div></span></span>
+        <span class="row" style="gap:6px">${rankPill(m)}${m.canPost ? `<span class="pill outline" title="${esc(tx('Can post announcements', '可发布公告'))}">${I('megaphone', 'sm')}${esc(tx('Can post', '可发公告'))}</span>` : ''}
+          ${pw.canManage && m.rank !== 'president' ? `<button class="btn sm ${m.canPost ? 'ghost' : ''}" data-c="mem-post" data-id="${c.id}" data-v="${s.id}" data-p="${m.canPost ? '' : '1'}">${esc(m.canPost ? tx('Remove posting', '取消发布权') : tx('Allow posting', '允许发公告'))}</button>` : ''}</span></div>`).join('') || `<p class="small muted">${esc(tx('No members on the platform yet.', '平台上还没有成员。'))}</p>`}
+      ${more ? `<p class="small muted" style="margin:12px 0 0">${esc(tx(`+ ${more} more members who have not joined the platform yet`, `另有 ${more} 位成员尚未加入平台`))}</p>` : ''}</div>
+      <div class="card pad"><h3>${esc(tx('Club roles', '社团角色'))}</h3><p class="small muted" style="margin-top:0">${esc(tx('The president runs the club page and decides who else can post announcements. Department heads can post by default.', '社长管理社团主页，并决定谁可以发布公告；各部门负责人默认可以发布。'))}</p>
+        ${pw.m ? '' : pw.organiser ? '' : `<button class="btn primary" data-c="club-join" data-id="${c.id}">${I('user-plus', 'sm')}${esc(tx('Join club', '加入社团'))}</button>`}</div></div>`;
+  }
+  const NC_EMO = ['🌟', '🎲', '📚', '🎭', '🧪', '🌱', '🎮', '🏸', '🎤', '🍳', '✈️', '🧘', '🎨', '🤖'];
+  const NC_COL = ['#4f46e5', '#7c3aed', '#db2777', '#e11d48', '#ea580c', '#d97706', '#16a34a', '#0f766e', '#0369a1', '#334155'];
+  const ncState = () => C.nc || (C.nc = { name: '', short: '', emoji: '🌟', color: '#4f46e5', category: 'academic', tags: [], intro: '', hours: 2, fee: 0, recruiting: true });
+  const ncSync = () => { const f = ncState(); const g = (id) => document.getElementById(id); if (!g('nc_name')) return f; f.name = g('nc_name').value; f.short = g('nc_short').value; f.category = g('nc_cat').value; f.intro = g('nc_intro').value; f.hours = g('nc_hours').value; f.fee = g('nc_fee').value; f.recruiting = g('nc_rec').checked; return f; };
+  function ncPreview() {
+    const f = ncState();
+    const fake = { id: 'preview', name: f.name.trim() || tx('Your club name', '你的社团名称'), zh: f.name.trim() || tx('Your club name', '你的社团名称'), short: f.short, emoji: f.emoji, color: f.color, category: f.category, tags: f.tags, members: 1, intro: f.intro.trim() || tx('Describe what your club does, who it is for and how often you meet.', '介绍社团做什么、适合谁、多久活动一次。'), recruitment: { open: f.recruiting, from: today(), to: new Date(Date.parse(today() + 'T00:00:00Z') + 30 * 864e5).toISOString().slice(0, 10), roles: [] }, commitment: { hoursPerWeek: +f.hours || 0, fee: +f.fee || 0 }, reviews: [] };
+    return `<div style="pointer-events:none">${clubCard(fake, true)}</div>`;
+  }
+  function pageNewClub() {
+    const f = ncState();
+    return `${back('#/clubs', tx('All clubs', '全部社团'))}
+      ${ph(tx('Create a club', '新建社团'), tx('Start a new club in a minute. You become its president: post announcements, open recruitment and plan events from the Club Hub.', '一分钟创建一个新社团。你将成为社长，可以发布公告、开放招新，并在社团后台策划活动。'))}
+      <div class="nc-grid"><div class="card pad" id="ncForm">
+        <label class="f">${esc(tx('Club name', '社团名称'))} *</label><input class="input" id="nc_name" maxlength="60" value="${resc(f.name)}" placeholder="${esc(tx('e.g. Board Game Society', '例如：桌游社'))}">
+        <div class="grid g2" style="gap:0 12px"><div><label class="f">${esc(tx('Short name', '简称'))}</label><input class="input" id="nc_short" maxlength="12" value="${resc(f.short)}" placeholder="${esc(tx('e.g. BGS', '例如：BGS'))}"></div>
+          <div><label class="f">${esc(tx('Category', '类别'))}</label><select class="input" id="nc_cat">${Object.keys(CATN).map((k) => `<option value="${k}" ${f.category === k ? 'selected' : ''}>${esc(tx(CATN[k][0], CATN[k][1]))}</option>`).join('')}</select></div></div>
+        <label class="f">${esc(tx('Icon', '图标'))}</label><div class="row wrap" style="gap:6px">${NC_EMO.map((e) => `<button type="button" class="emo-pick ${f.emoji === e ? 'on' : ''}" data-c="nc-emo" data-v="${e}">${e}</button>`).join('')}</div>
+        <label class="f">${esc(tx('Colour', '颜色'))}</label><div class="row wrap" style="gap:8px">${NC_COL.map((col) => `<button type="button" class="col-pick ${f.color === col ? 'on' : ''}" style="background:${col}" data-c="nc-col" data-v="${col}" aria-label="${col}"></button>`).join('')}</div>
+        <label class="f">${esc(tx('What does the club do?', '社团做什么？'))} *</label><textarea class="input" id="nc_intro" rows="4" maxlength="500" placeholder="${esc(tx('Who is it for, what you do together, how often you meet', '适合谁、一起做什么、多久活动一次'))}">${resc(f.intro)}</textarea>
+        <label class="f">${esc(tx('Interests (up to 5)', '兴趣标签（最多 5 个）'))}</label><div class="chips">${TAGS().map((t) => `<button type="button" class="chip ${f.tags.includes(t) ? 'on' : ''}" data-c="nc-tag" data-v="${t}">${esc(tagL(t))}</button>`).join('')}</div>
+        <div class="grid g3" style="gap:0 12px;align-items:end"><div><label class="f">${esc(tx('Hours / week', '每周小时'))}</label><input class="input" type="number" id="nc_hours" min="0" max="40" value="${resc(f.hours)}"></div><div><label class="f">${esc(tx('Fee (RM)', '会费 (RM)'))}</label><input class="input" type="number" id="nc_fee" min="0" max="1000" value="${resc(f.fee)}"></div>
+          <label class="check small" style="height:38px"><input type="checkbox" id="nc_rec" ${f.recruiting ? 'checked' : ''}>${esc(tx('Open for new members now', '现在就开放加入'))}</label></div>
+        <p class="help">${esc(tx('Club pages are public: do not add phone numbers, emails or ID numbers.', '社团主页是公开的，请勿填写电话、邮箱或证件号码。'))}</p>
+        <div class="row" style="margin-top:12px"><a class="btn ghost" href="#/clubs">${esc(tx('Cancel', '取消'))}</a><div class="spacer"></div><button class="btn primary" data-c="nc-create">${I('plus', 'sm')}${esc(tx('Create club', '创建社团'))}</button></div></div>
+      <div class="nc-side"><div class="tiny soft b" style="margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">${esc(tx('Preview', '预览'))}</div><div id="ncPrev">${ncPreview()}</div>
+        <div class="card pad" style="margin-top:14px"><h3>${esc(tx('What happens next', '创建之后'))}</h3>
+          ${[['user', tx('You become the president', '你会成为社长')], ['megaphone', tx('Post announcements to members and followers', '向成员和关注者发布公告')], ['briefcase', tx('Open recruitment and review applicants in the Club Hub', '在社团后台开放招新、筛选申请')], ['calendar', tx('Plan your first event with the AI planner', '用 AI 策划第一场活动')]].map(([ic, t]) => `<div class="li"><span class="row" style="gap:10px"><span class="ic-s">${I(ic, 'sm')}</span><span class="small">${esc(t)}</span></span></div>`).join('')}</div></div></div>`;
+  }
+  document.addEventListener('input', (e) => { if (e.target.closest && e.target.closest('#ncForm')) { ncSync(); const p = document.getElementById('ncPrev'); if (p) p.innerHTML = ncPreview(); } });
+  document.addEventListener('change', (e) => { if (e.target.closest && e.target.closest('#ncForm')) { ncSync(); const p = document.getElementById('ncPrev'); if (p) p.innerHTML = ncPreview(); } });
 
   /* ================================================================ */
   /* OPPORTUNITIES                                                     */
@@ -851,6 +941,7 @@ Register by 15 Dec: https://forms.gle/demo-fintech`;
         <div class="card pad"><h3>${esc(tx('Deadlines and reminders', '截止与提醒'))}</h3>${deadlineList(deadlinesLocal(s))}</div>
         <div class="grid" style="gap:16px">
           <div class="card pad"><h3>${esc(tx('Saved opportunities', '收藏的机会'))}</h3>${saved.map((o) => `<a class="li" href="#/opps?o=${o.id}"><span class="li-t">${esc(o.title)}</span><span class="pill">${esc(left(o.deadline))}</span></a>`).join('') || `<p class="small muted" style="margin:0">${esc(tx('None yet.', '暂无。'))}</p>`}</div>
+          <div class="card pad"><h3>${esc(tx('My clubs', '我的社团'))}</h3>${(s.clubs || []).filter((m) => !m.to && club(m.clubId)).map((m) => { const c = club(m.clubId); return `<a class="li" href="#/club/${c.id}"><span class="row" style="gap:10px;min-width:0">${tile(c, 'sm')}<span style="min-width:0"><span class="li-t">${esc(cname(c))}</span><div class="tiny muted">${esc(zt(m.role))}</div></span></span>${rankPill(m)}</a>`; }).join('') || `<p class="small muted" style="margin:0">${esc(tx('Not in a club yet.', '还没有加入社团。'))}</p>`}<a class="btn sm" style="margin-top:10px" href="#/clubs/new">${I('plus', 'sm')}${esc(tx('Create a club', '新建社团'))}</a></div>
           <div class="card pad"><h3>${esc(tx('Clubs I follow', '我关注的社团'))}</h3>${(s.follows || []).map((id) => club(id)).filter(Boolean).map((c) => `<a class="li" href="#/club/${c.id}"><span class="row" style="gap:10px">${tile(c, 'sm')}<span class="li-t">${esc(cname(c))}</span></span>${I('chev-r', 'sm')}</a>`).join('') || `<p class="small muted" style="margin:0">${esc(tx('Follow clubs to get their new events in your feed and notifications.', '关注社团后，它们的新活动会出现在推荐和通知里。'))}</p>`}</div></div></div>`;
     if (T === 'inbox') body = `<div class="grid g2" style="align-items:start"><div class="card pad"><h3>${esc(tx('Invitations from clubs', '社团邀请'))}</h3>${invites.map((v) => { const c = club(v.from); return `<div class="block"><div class="row between"><span class="row" style="gap:10px">${tile(c, 'sm')}<span><b>${esc(cname(c))}</b><div class="tiny muted">${esc(tagL(v.tag))}${v.date ? ' · ' + esc(fmt(v.date)) : ''} · ${esc(X().rel(v.at))}</div></span></span>${v.status === 'sent' ? pill(tx('New', '新'), 'violet') : stPill(v.status)}</div>
         <div class="quote" style="margin-top:10px">${esc(v.text)}</div>${v.reply ? `<div class="tiny muted" style="margin-top:6px">${esc(tx('Your reply: ', '你的回复：'))}${esc(v.reply)}</div>` : ''}
@@ -1155,6 +1246,8 @@ Register by 15 Dec: https://forms.gle/demo-fintech`;
     if ($('#npop') && !e.target.closest('#npop') && !e.target.closest('[data-c="notif"]')) closePop();
     if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach((d) => d.classList.remove('open'));
     if (document.body.classList.contains('side-open') && !e.target.closest('.tn-links') && !e.target.closest('[data-c="menu"]')) document.body.classList.remove('side-open');
+    const card = e.target.closest('[data-href]');
+    if (card && !e.target.closest('a, button, input, label, select, textarea')) { location.hash = card.dataset.href; return; }
     const el = e.target.closest('[data-c]'); if (!el) return;
     const a = el.dataset.c;
     const val = (id) => { const x = document.getElementById(id); return x ? x.value.trim() : ''; };
@@ -1223,6 +1316,15 @@ Register by 15 Dec: https://forms.gle/demo-fintech`;
         case 'clubfollow': C.clubFollow = !C.clubFollow; rerender(); break;
         case 'cmp-clear': C.compare = []; C.compareOut = null; rerender(); break;
         case 'cmp-run': C.compareOut = await api('POST', '/api/campus/compare', { ids: C.compare }); await rerender(); setTimeout(() => { const o = $('#cmpOut'); if (o) o.scrollIntoView({ behavior: 'smooth' }); }, 50); break;
+        case 'nc-emo': case 'nc-col': { const f = ncSync(); if (a === 'nc-emo') f.emoji = el.dataset.v; else f.color = el.dataset.v; el.parentElement.querySelectorAll('.on').forEach((x) => x.classList.remove('on')); el.classList.add('on'); $('#ncPrev').innerHTML = ncPreview(); break; }
+        case 'nc-tag': { const f = ncSync(); const t = el.dataset.v; if (f.tags.includes(t)) f.tags = f.tags.filter((x) => x !== t); else if (f.tags.length < 5) f.tags.push(t); else { toast(tx('Up to 5 interests', '最多选 5 个标签')); break; } el.classList.toggle('on', f.tags.includes(t)); $('#ncPrev').innerHTML = ncPreview(); break; }
+        case 'nc-create': { const f = ncSync(); busy(); const r = await api('POST', '/api/campus/clubs', { name: f.name, short: f.short, emoji: f.emoji, color: f.color, category: f.category, tags: f.tags, intro: f.intro, hoursPerWeek: f.hours, fee: f.fee, recruiting: f.recruiting }); C.nc = null; C.clubTab = 'news'; C.lastClub = r.id; await load(true); invalidate(); location.hash = '#/club/' + r.id; X().confetti(); toast(tx('Club created. You are its president.', '社团已创建，你是社长。')); break; }
+        case 'an-post': { busy(); const r = await api('POST', `/api/campus/clubs/${el.dataset.id}/announcements`, { title: val('an_title'), body: val('an_body'), audience: val('an_aud'), pinned: !!($('#an_pin') && $('#an_pin').checked), notify: $('#an_notify').checked }); await after2(r.notified ? tx(`Posted. ${r.notified} people were notified.`, `已发布，已通知 ${r.notified} 人。`) : tx('Announcement posted', '公告已发布'), { inv: false }); break; }
+        case 'an-pin': await api('PATCH', `/api/campus/clubs/${el.dataset.id}/announcements/${el.dataset.v}`, { pinned: !!el.dataset.p }); await after2(el.dataset.p ? tx('Pinned to top', '已置顶') : tx('Unpinned', '已取消置顶'), { inv: false }); break;
+        case 'an-del': if (!confirm(tx('Delete this announcement?', '删除这条公告？'))) break; await api('DELETE', `/api/campus/clubs/${el.dataset.id}/announcements/${el.dataset.v}`); await after2(tx('Announcement deleted', '公告已删除'), { inv: false }); break;
+        case 'mem-post': await api('POST', `/api/campus/clubs/${el.dataset.id}/members/${el.dataset.v}/post`, { canPost: !!el.dataset.p }); await after2(el.dataset.p ? tx('Posting allowed', '已允许发布公告') : tx('Posting removed', '已取消发布权'), { inv: false }); break;
+        case 'club-join': busy(); await api('POST', `/api/campus/clubs/${el.dataset.id}/join`, {}); await after2(tx('Welcome to the club!', '欢迎加入社团！'), { confetti: true }); break;
+        case 'club-leave': if (!confirm(tx('Leave this club?', '确定退出这个社团？'))) break; await api('POST', `/api/campus/clubs/${el.dataset.id}/leave`, {}); await after2(tx('You left the club', '已退出社团')); break;
         case 'follow': { const r = await api('POST', `/api/campus/clubs/${el.dataset.id}/follow`, {}); await after2(r.follows.includes(el.dataset.id) ? tx('Following. Their new events will show up in your feed.', '已关注，他们的新活动会出现在你的推荐里。') : tx('Unfollowed', '已取消关注')); break; }
         case 'apply': applyModal('apply-send', `data-club="${el.dataset.club}" data-role="${el.dataset.role}"`, tx('Apply for ', '申请：') + (club(el.dataset.club).recruitment.roles.find((r) => r.id === el.dataset.role) || {}).title); break;
         case 'apply-send': await api('POST', '/api/campus/apply', { clubId: el.dataset.club, roleId: el.dataset.role, note: val('apNote') }); closeModal(); await after2(tx('Application sent. Track it under Me → Applications.', '已申请。可在「我的 → 申请进度」跟踪。'), { confetti: true }); break;

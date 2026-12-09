@@ -1,12 +1,12 @@
 {
-  "runAt": "2026-12-09T09:13:13.392Z",
+  "runAt": "2026-12-09T09:45:55.977Z",
   "today": "2026-12-08",
   "mode": "rule-based",
   "node": "v24.15.0",
   "rulesVersion": "sample-2026.12",
-  "passed": 144,
-  "total": 147,
-  "ms": 2075,
+  "passed": 147,
+  "total": 150,
+  "ms": 2544,
   "suites": [
     {
       "name": "Request understanding (rule-based parser)",
@@ -884,8 +884,8 @@
     {
       "name": "Platform API (profiles, applications, inbox, club pages, photos)",
       "description": "The write side of the platform called through the real /api/campus handlers: onboarding, profile editing, follows, applications and their status changes, invitations, notifications, club page editing, photo uploads, event reports and wishes.",
-      "passed": 17,
-      "total": 17,
+      "passed": 20,
+      "total": 20,
       "metric": null,
       "cases": [
         {
@@ -989,6 +989,24 @@
           "title": "Talent search recognises academic skills for project teammates",
           "pass": true,
           "detail": "data: Ravi Kumar/Daniel Ong/Kai Yong; research: ; investment: Daniel Ong/Kai Yong; finance: Ravi Kumar"
+        },
+        {
+          "id": "W18",
+          "title": "Announcements: a member with posting rights can post, others are refused, members-only posts stay hidden from non-members, PNC is blocked",
+          "pass": true,
+          "detail": "Only the president and members with posting rights can post announcements. / hidden 2"
+        },
+        {
+          "id": "W19",
+          "title": "Posting rights: the committee grants and removes them; an ordinary member cannot change the rights of others",
+          "pass": true,
+          "detail": "Only the president can change posting rights. / Only the president and members with posting rights can post announcements."
+        },
+        {
+          "id": "W20",
+          "title": "Create a club: founder becomes president and manages it, duplicates and personal data are refused; join and leave work, a president cannot just leave",
+          "pass": true,
+          "detail": "A club with this name already exists. / Please remove personal contact or ID details (phone, email, IC or card numbers) before posting. / Hand the club over to a new president before leaving."
         }
       ]
     },

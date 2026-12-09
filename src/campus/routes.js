@@ -31,7 +31,15 @@ function register(route, { today, langOf }) {
   const notify = (to, kind, en, zh, link) => { const d = db(); d.notifications = d.notifications || []; d.notifications.unshift({ id: S.id('nt'), to, kind, en, zh, link: link || null, at: today(), read: false }); if (d.notifications.length > 400) d.notifications.length = 400; };
   const sName = (id) => (byId(db().students, id) || {}).name || 'A student';
 
-  route('GET', '/api/campus/state', async () => ({ today: today(), ...db(), llm: llm.isConfigured(), labels: LABEL, programmes: PROGRAMMES }));
+  // club powers for the current student (or the organiser view of that club)
+  const membership = (s, clubId) => ((s && s.clubs) || []).find((m) => m.clubId === clubId && !m.to);
+  const power = (c) => { const d = db(); const m = membership(me(), c.id); const organiser = d.persona.clubId === c.id; return { m, organiser, member: !!m || organiser, canPost: organiser || !!(m && m.canPost), canManage: organiser || !!(m && m.rank === 'president') }; };
+  route('GET', '/api/campus/state', async () => {
+    const d = db();
+    // members-only announcements are sent only to members of that club
+    const clubs = d.clubs.map((c) => { const all = c.announcements || []; if (power(c).member) return c; const pub = all.filter((a) => a.audience !== 'members'); return { ...c, announcements: pub, hiddenNotices: all.length - pub.length }; });
+    return { today: today(), ...d, clubs, llm: llm.isConfigured(), labels: LABEL, programmes: PROGRAMMES };
+  });
 
   route('POST', '/api/campus/persona', async (req, body) => {
     const d = db();
@@ -279,6 +287,85 @@ function register(route, { today, langOf }) {
   });
   route('DELETE', '/api/campus/clubs/:id/roles/:rid', async (req, body, p) => {
     const c = club(p.id); c.recruitment.roles = c.recruitment.roles.filter((r) => r.id !== p.rid); await S.save(); return c;
+  });
+  /* ---------- club space: announcements, members, create a club ---------- */
+  route('POST', '/api/campus/clubs/:id/announcements', async (req, body, p) => {
+    const c = club(p.id); const pw = power(c);
+    if (!pw.canPost) throw bad('Only the president and members with posting rights can post announcements.', 403);
+    const title = clip(body.title, 100); const text = clip(body.body, 1200); noPNC(title, text);
+    if (title.length < 2) throw bad('Add a title.');
+    if (text.length < 5) throw bad('Write the announcement.');
+    const s = me();
+    const a = { id: S.id('an'), by: pw.m && pw.m.canPost ? s.id : 'club', title, body: text, audience: body.audience === 'members' ? 'members' : 'public', pinned: !!body.pinned && pw.canManage, at: today() };
+    c.announcements = c.announcements || []; c.announcements.unshift(a);
+    if (body.notify !== false) {
+      const d = db(); const to = new Set();
+      for (const st of d.students) { if (st.id === s.id) continue; if (membership(st, c.id) || (a.audience === 'public' && (st.follows || []).includes(c.id))) to.add(st.id); }
+      for (const sid of to) notify(`s:${sid}`, 'announcement', `${c.name}: ${title}`, `${c.zh || c.name}：${title}`, `#/club/${c.id}?tab=news`);
+      a.notified = to.size;
+    }
+    await S.save(); return a;
+  });
+  route('PATCH', '/api/campus/clubs/:id/announcements/:aid', async (req, body, p) => {
+    const c = club(p.id); const pw = power(c); const a = (c.announcements || []).find((x) => x.id === p.aid);
+    if (!a) throw bad('announcement not found', 404);
+    if (!pw.canManage) throw bad('Only the president can pin announcements.', 403);
+    if (body.pinned !== undefined) a.pinned = !!body.pinned;
+    await S.save(); return a;
+  });
+  route('DELETE', '/api/campus/clubs/:id/announcements/:aid', async (req, body, p) => {
+    const c = club(p.id); const pw = power(c); const a = (c.announcements || []).find((x) => x.id === p.aid);
+    if (!a) throw bad('announcement not found', 404);
+    if (!pw.canManage && a.by !== me().id) throw bad('You can only delete your own announcements.', 403);
+    c.announcements = c.announcements.filter((x) => x.id !== p.aid); await S.save(); return { ok: true };
+  });
+  route('POST', '/api/campus/clubs/:id/members/:sid/post', async (req, body, p) => {
+    const c = club(p.id); if (!power(c).canManage) throw bad('Only the president can change posting rights.', 403);
+    const m = membership(byId(db().students, p.sid), c.id); if (!m) throw bad('not a member', 404);
+    if (m.rank === 'president') throw bad('The president can always post.');
+    m.canPost = !!body.canPost; await S.save(); return m;
+  });
+  route('POST', '/api/campus/clubs/:id/join', async (req, body, p) => {
+    const c = club(p.id); const s = me(); s.clubs = s.clubs || [];
+    if (membership(s, c.id)) throw bad('You are already a member.');
+    s.clubs.push({ clubId: c.id, role: 'Member', rank: 'member', canPost: false, from: today().slice(0, 7), to: null });
+    c.members = (c.members || 0) + 1;
+    s.follows = [...new Set([...(s.follows || []), c.id])];
+    await S.save(); return { ok: true };
+  });
+  route('POST', '/api/campus/clubs/:id/leave', async (req, body, p) => {
+    const c = club(p.id); const s = me(); const m = membership(s, c.id);
+    if (!m) throw bad('You are not a member.');
+    if (m.rank === 'president') throw bad('Hand the club over to a new president before leaving.');
+    s.clubs = s.clubs.filter((x) => x !== m); c.members = Math.max(0, (c.members || 1) - 1);
+    await S.save(); return { ok: true };
+  });
+  route('POST', '/api/campus/clubs', async (req, body) => {
+    const d = db(); const s = me();
+    const name = clip(body.name, 60); const intro = clip(body.intro, 500); noPNC(name, intro, body.short);
+    if (name.length < 2) throw bad('Give the club a name.');
+    if (intro.length < 10) throw bad('Describe what the club does (at least a sentence).');
+    if (d.clubs.some((c) => [c.name, c.zh].some((n) => String(n || '').toLowerCase() === name.toLowerCase()))) throw bad('A club with this name already exists.', 409);
+    const short = clip(body.short, 12) || name.split(/\s+/).map((w) => w[0]).join('').slice(0, 6).toUpperCase() || name.slice(0, 6);
+    const base = String(short || name).toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12);
+    let id = base || S.id('club'); while (byId(d.clubs, id)) id = (base || 'club') + Math.floor(Math.random() * 1000);
+    const CATS = ['academic', 'tech', 'arts', 'sports', 'service', 'culture'];
+    const tags = (Array.isArray(body.tags) ? body.tags : []).filter((t) => LABEL.en[t]).slice(0, 5);
+    const c = {
+      id, name, zh: name, short, emoji: clip(body.emoji, 4) || '🌟', color: /^#[0-9a-f]{6}$/i.test(body.color || '') ? body.color : '#4f46e5',
+      category: CATS.includes(body.category) ? body.category : 'academic', tags: tags.length ? tags : tagsOf(`${name} ${intro}`).slice(0, 4),
+      members: 1, founded: +today().slice(0, 4), intro, createdBy: s.id, isNew: true,
+      structure: [{ dept: 'Committee', duties: 'Runs the club', size: 1 }],
+      recruitment: { open: body.recruiting !== false, from: today(), to: D.addDays(today(), 30), process: 'Sign up on the club page', roles: [] },
+      commitment: { hoursPerWeek: Math.max(0, Math.min(40, +body.hoursPerWeek || 2)), fee: Math.max(0, Math.min(1000, +body.fee || 0)), peak: '—', eventsPerSem: 0 },
+      achievements: [], reviews: [], qa: [], interviewTips: [], offers: [], needs: [], announcements: []
+    };
+    d.clubs.push(c);
+    s.clubs = s.clubs || []; s.clubs.push({ clubId: id, role: 'President', rank: 'president', canPost: true, from: today().slice(0, 7), to: null });
+    s.follows = [...new Set([...(s.follows || []), id])];
+    d.persona.clubId = id; // the founder manages it in the Club Hub straight away
+    c.announcements.push({ id: S.id('an'), by: s.id, title: `Welcome to ${name}!`, body: 'The club page is live. Post announcements here, open recruitment in the Club Hub and plan the first event.', audience: 'public', pinned: true, at: today(), key: 'welcome' });
+    await S.save(); return c;
   });
   route('POST', '/api/campus/clubs/:id/follow', async (req, body, p) => {
     const c = club(p.id); const s = me(); s.follows = s.follows || [];

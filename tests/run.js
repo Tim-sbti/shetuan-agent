@@ -526,6 +526,39 @@ function scoreParse(s, getFields, CASES = PARSE) {
 
     const ft = E.findTalent('Need a teammate for equity research and financial modelling', await state(), rules, { today: TODAY });
     record(s, 'W17', 'Talent search recognises academic skills for project teammates', ft.roles.some((x) => x.tag === 'investment' && x.candidates.length) && ft.roles.some((x) => x.tag === 'finance'), ft.roles.map((x) => `${x.tag}: ${x.candidates.map((c) => c.name).join('/')}`).join('; '));
+
+    // club space: announcements, posting rights, create / join / leave
+    await persona({ studentId: 's_aisha', clubId: 'sports' });
+    const an1 = await call('POST', '/api/campus/clubs/photo/announcements', { title: 'Shoot moved to 5pm', body: 'Meet at the main gate at 5pm instead.', audience: 'members' });
+    const an2 = await call('POST', '/api/campus/clubs/fis/announcements', { title: 'Hello', body: 'Not my club, should be refused.' });
+    const an3 = await call('POST', '/api/campus/clubs/photo/announcements', { title: 'Call me', body: 'Message me at 012-345 6789 for details.' });
+    await persona({ studentId: 's_wei' });
+    const photoOut = (await state()).clubs.find((c) => c.id === 'photo');
+    await persona({ studentId: 's_aisha' });
+    const photoIn = (await state()).clubs.find((c) => c.id === 'photo');
+    record(s, 'W18', 'Announcements: a member with posting rights can post, others are refused, members-only posts stay hidden from non-members, PNC is blocked', an1.ok && an2.status === 403 && an3.status === 422 && photoIn.announcements.some((a) => a.id === an1.data.id) && !photoOut.announcements.some((a) => a.id === an1.data.id) && photoOut.hiddenNotices >= 1, `${an2.error} / hidden ${photoOut.hiddenNotices}`);
+
+    await persona({ studentId: 's_aisha', clubId: 'fis' });
+    const g1 = await call('POST', '/api/campus/clubs/fis/members/s_kai/post', { canPost: true }); const granted = g1.ok && g1.data.canPost === true;
+    await persona({ studentId: 's_kai', clubId: 'sports' });
+    const k1 = await call('POST', '/api/campus/clubs/fis/announcements', { title: 'Reading list', body: 'Three reports to read before Friday.' });
+    const k2 = await call('POST', '/api/campus/clubs/fis/members/s_daniel/post', { canPost: false });
+    await persona({ studentId: 's_aisha', clubId: 'fis' });
+    await call('POST', '/api/campus/clubs/fis/members/s_kai/post', { canPost: false });
+    await persona({ studentId: 's_kai', clubId: 'sports' });
+    const k3 = await call('POST', '/api/campus/clubs/fis/announcements', { title: 'Reading list 2', body: 'Should be refused now.' });
+    record(s, 'W19', 'Posting rights: the committee grants and removes them; an ordinary member cannot change the rights of others', granted && k1.ok && k2.status === 403 && k3.status === 403, `${k2.error} / ${k3.error}`);
+
+    await persona({ studentId: 's_aisha', clubId: 'sports' });
+    const nc = await call('POST', '/api/campus/clubs', { name: 'Board Game Society', intro: 'Modern board games every Friday night, beginners welcome.', category: 'culture', tags: ['culture'] });
+    const nd = await call('POST', '/api/campus/clubs', { name: 'board game society', intro: 'Same name in a different case.' });
+    const np = await call('POST', '/api/campus/clubs', { name: 'Contact Club', intro: 'Email us at someone@example.com to join.' });
+    const st2 = await state(); const meAfter = st2.students.find((x) => x.id === 's_aisha');
+    const pres = meAfter.clubs.find((m) => nc.ok && m.clubId === nc.data.id);
+    const j1 = await call('POST', '/api/campus/clubs/debate/join'); const j2 = await call('POST', '/api/campus/clubs/debate/join');
+    const l1 = await call('POST', '/api/campus/clubs/debate/leave'); const l2 = nc.ok ? await call('POST', `/api/campus/clubs/${nc.data.id}/leave`) : { status: 0 };
+    record(s, 'W20', 'Create a club: founder becomes president and manages it, duplicates and personal data are refused; join and leave work, a president cannot just leave', nc.ok && st2.persona.clubId === nc.data.id && pres && pres.rank === 'president' && nc.data.announcements[0].key === 'welcome' && nd.status === 409 && np.status === 422 && j1.ok && j2.status === 400 && l1.ok && l2.status === 400, `${nd.error} / ${np.error} / ${l2.error}`);
+    await persona({ studentId: 's_aisha', clubId: 'sports' });
     try { fs.unlinkSync(process.env.CAMPUS_PATH); } catch {}
   }
 

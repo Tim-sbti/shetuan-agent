@@ -2,7 +2,7 @@
 // Fictional demo campus. Every club, person, event, review and archive entry here is invented.
 // Dates are relative to "today" so the demo always looks current.
 
-const VERSION = 2;
+const VERSION = 3; // 3: club announcements, member ranks and posting rights
 const D = require('../dates');
 
 function build(today = D.today()) {
