@@ -1,0 +1,1029 @@
+{
+  "runAt": "2026-12-09T09:13:13.392Z",
+  "today": "2026-12-08",
+  "mode": "rule-based",
+  "node": "v24.15.0",
+  "rulesVersion": "sample-2026.12",
+  "passed": 144,
+  "total": 147,
+  "ms": 2075,
+  "suites": [
+    {
+      "name": "Request understanding (rule-based parser)",
+      "description": "26 English and Chinese requests; every field compared with the expected value.",
+      "passed": 26,
+      "total": 26,
+      "metric": "field accuracy 239/239 = 100.0%",
+      "fieldAccuracy": 1,
+      "cases": [
+        {
+          "id": "P01",
+          "title": "Python workshop for 60 students on 15 Jan, 2-5pm in the lecture theatre, budget RM800, with snacks",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P02",
+          "title": "下周五晚上7点在多功能厅办中秋晚会，大概200人，预算2000，有月饼",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P03",
+          "title": "Badminton tournament next Saturday at the sports complex, 64 players, RM 500, sponsor from a local shop",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P04",
+          "title": "Field trip to a tech company in KL on 10/1 for 30 members",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P05",
+          "title": "Career talk with an alumni guest speaker on 2026-12-30 at 3pm, 100 pax, lecture hall",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P06",
+          "title": "Hackathon on 20 February 2027 for 80 participants, budget RM 1.5k, pizza dinner, sponsored by a tech firm",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P07",
+          "title": "明天下午3点在图书馆办读书分享会，20人",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P08",
+          "title": "Open mic night this Saturday 8pm at the outdoor plaza, around 150 people, RM 300",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P09",
+          "title": "两周后办一场篮球赛，体育馆，48名球员，预算600马币",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P10",
+          "title": "Recruitment booth on 12 Jan 2027 10am-4pm at the plaza, RM 200 for flyers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P11",
+          "title": "Charity bake sale fundraiser on Friday, 2pm, 50 volunteers, budget RM 250",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P12",
+          "title": "Movie night for 40 members in the seminar room on 18 Dec at 7:30pm with popcorn and drinks",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P13",
+          "title": "下下周六上午9点到12点在研讨室办摄影工作坊，30人，预算400",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P14",
+          "title": "Mid-autumn festival celebration with mooncakes on 2027-09-25 evening, 300 people, main hall, RM 3000",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P15",
+          "title": "Futsal tournament in 3 weeks, 16 teams, RM 450",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P16",
+          "title": "Company visit to a fintech startup on 22 Jan for 25 students, 9am",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P17",
+          "title": "Debate competition on 2027/03/05 from 2pm to 6pm in the lecture theatre for 120 audience, invite judges from law firms, budget 900",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P18",
+          "title": "本周六晚上在广场办烧烤联谊，80人左右，预算1000令吉",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P19",
+          "title": "Blood donation drive on 15/12 at the multipurpose hall, 9am-3pm, expect 200 donors",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P20",
+          "title": "Game night next Friday 8-11pm, 30 people, seminar room",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P21",
+          "title": "Coding bootcamp on 2027-01-09, full day, 50 students, budget RM 1200, lunch provided",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P22",
+          "title": "Dance showcase on 28 Dec 7pm, main hall, 250 audience, RM 1800, sponsors welcome",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P23",
+          "title": "下周三中午12点办英语角交流会，教室，25人",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P24",
+          "title": "Hiking trip to a waterfall on 2027-01-16 7am, 20 members, RM 15 per person for transport",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P25",
+          "title": "Career talk sometime next week",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P26",
+          "title": "We want to do something fun with the club",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "Request understanding – held-out set (rule-based parser)",
+      "description": "12 new requests written after tuning and never used to tune the parser. Failures are kept to show real accuracy.",
+      "passed": 9,
+      "total": 12,
+      "metric": "field accuracy 109/113 = 96.5%",
+      "heldOut": true,
+      "fieldAccuracy": 0.9646017699115044,
+      "cases": [
+        {
+          "id": "H01",
+          "title": "Chess tournament on Sat 9 Jan from 10am to 6pm, about 40 players, seminar room, RM 350 for prizes",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "H02",
+          "title": "Volunteer beach clean-up on 2027-01-23, 7:30am, 35 volunteers, transport budget RM 400",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "H03",
+          "title": "12月29日下午两点到五点在阶梯教室办简历工作坊，邀请企业HR做嘉宾，80人",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "H04",
+          "title": "Freshers welcome party next Thursday at 6pm in the main hall for 180 students, budget RM 2,200 including dinner",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "H05",
+          "title": "Photography walk around campus this Sunday morning for 15 members",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "H06",
+          "title": "3天后晚上8点在体育馆办羽毛球友谊赛，32人",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "H07",
+          "title": "Public speaking masterclass with a TEDx speaker, 14 January 2027, 2:30pm, lecture theatre, 150 seats, RM 1,000",
+          "pass": false,
+          "detail": "attendees: got null, want 150; externalGuests: got false, want true"
+        },
+        {
+          "id": "H08",
+          "title": "Diwali cultural night on 2027-11-05 7pm at the plaza with food stalls, expect 400 visitors, sponsors needed",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "H09",
+          "title": "Board game afternoon in the library on 19 Dec, 25 people, snacks RM 100",
+          "pass": false,
+          "detail": "type: got \"other\", want \"social\""
+        },
+        {
+          "id": "H10",
+          "title": "Hari Raya open house on 2027-04-10 at noon, 120 guests, catering RM 1,800",
+          "pass": false,
+          "detail": "startTime: got null, want \"12:00\""
+        },
+        {
+          "id": "H11",
+          "title": "下个月办一场歌唱比赛",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "H12",
+          "title": "Robotics demo day in two weeks, 2-6pm, multipurpose hall, 300 visitors, budget RM 2500, industry judges",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "Rule engine (deadlines, compliance, health)",
+      "description": "Every date, amount and verdict is computed by the rule engine, so these must be exact.",
+      "passed": 17,
+      "total": 17,
+      "metric": null,
+      "cases": [
+        {
+          "id": "R01",
+          "title": "Back-scheduled milestone dates are exact",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R02",
+          "title": "Proposal deadline already passed -> blocking",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R03",
+          "title": "Venue too small (40 seats, 100 people) -> blocking",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R04",
+          "title": "Ends after 22:00 -> warning",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R05",
+          "title": "200 attendees -> safety plan warning",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R06",
+          "title": "Budget RM 2500 -> ECA approval warning",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R07",
+          "title": "Budget RM 800 -> advisor signature info",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R08",
+          "title": "Food RM 20/person (cap 15) -> warning",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R09",
+          "title": "Request mentions beer -> blocking (alcohol)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R10",
+          "title": "Off-campus -> risk assessment milestone, no venue booking",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R11",
+          "title": "Date in the past -> blocking",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R12",
+          "title": "No date -> blocking and empty timeline",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R13",
+          "title": "Health score = 100 - 25 per block - 8 per warning",
+          "pass": true,
+          "detail": "got 67"
+        },
+        {
+          "id": "R14",
+          "title": "Budget fitted under the club cap (40 people, cap RM 700)",
+          "pass": true,
+          "detail": "total 697"
+        },
+        {
+          "id": "R15",
+          "title": "Budget total equals the sum of its lines",
+          "pass": true,
+          "detail": "697 vs 697"
+        },
+        {
+          "id": "R16",
+          "title": "Impossible cap -> over-budget warning instead of silent cut",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "R17",
+          "title": "Compliance messages available in Chinese",
+          "pass": true,
+          "detail": "距离活动只剩 10 天，但活动申请需提前 14 天提交，截止日 2026-12-04 已过。"
+        }
+      ]
+    },
+    {
+      "name": "Receipt checking",
+      "description": "Receipts checked against the claim rules and the event budget lines.",
+      "passed": 12,
+      "total": 12,
+      "metric": null,
+      "cases": [
+        {
+          "id": "C01",
+          "title": "Valid food receipt -> OK",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "C02",
+          "title": "Missing date -> needs fixing",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "C03",
+          "title": "Dated 2 months before the event -> rejected",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "C04",
+          "title": "Claimed after the 14-day deadline -> rejected",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "C05",
+          "title": "Contains beer -> rejected",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "C06",
+          "title": "Same vendor + date + total twice -> rejected as duplicate",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "C07",
+          "title": "Items do not add up to total -> needs fixing",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "C08",
+          "title": "Exceeds the budget line -> needs fixing",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "C09",
+          "title": "RM 1500 -> 3 quotations and advisor signature required",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "C10",
+          "title": "Reads vendor, date, total and items from receipt text",
+          "pass": true,
+          "detail": "{\"vendor\":\"KEDAI MAKAN SELERA\",\"date\":\"2027-01-12\",\"total\":120,\"items\":[{\"name\":\"Nasi lemak\",\"amount\":80},{\"name\":\"Teh tarik\",\"amount\":40}],\"category\":\"food\"}"
+        },
+        {
+          "id": "C11",
+          "title": "Reads a Chinese receipt",
+          "pass": true,
+          "detail": "{\"vendor\":\"奶茶店（示例）\",\"date\":\"2027-01-15\",\"total\":65,\"items\":[{\"name\":\"珍珠奶茶\",\"amount\":65}],\"category\":\"food\"}"
+        },
+        {
+          "id": "C12",
+          "title": "Ignores subtotal lines, picks the total",
+          "pass": true,
+          "detail": "{\"vendor\":\"PRINT CORNER\",\"date\":\"2027-01-10\",\"total\":70,\"items\":[{\"name\":\"A3 poster\",\"amount\":25},{\"name\":\"Banner\",\"amount\":45}],\"category\":\"publicity\"}"
+        }
+      ]
+    },
+    {
+      "name": "Agent end-to-end (planning loop, guardrails, recovery)",
+      "description": "The whole agent loop with tools, run in rule-based mode, plus an LLM-failure scenario.",
+      "passed": 17,
+      "total": 17,
+      "metric": null,
+      "cases": [
+        {
+          "id": "A01",
+          "title": "Full plan: all required tools run, plan waits for approval",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A02",
+          "title": "Every task has a due date and an assignee",
+          "pass": true,
+          "detail": "15 tasks"
+        },
+        {
+          "id": "A03",
+          "title": "Proposal drafted; nothing sent automatically",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A04",
+          "title": "Budget total equals the sum of its lines",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A05",
+          "title": "No date -> agent asks a question instead of planning",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A06",
+          "title": "Vague date (\"next week\") -> agent asks which day",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A07",
+          "title": "Past date -> agent asks for a new date",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A08",
+          "title": "Empty input handled",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A09",
+          "title": "Room too small -> agent switches venue and explains why",
+          "pass": true,
+          "detail": "[{\"key\":\"venue_switched\",\"from\":\"Seminar Room (sample)\",\"to\":\"Lecture Theatre (sample)\"}]"
+        },
+        {
+          "id": "A10",
+          "title": "Situation-specific documents: guest invitation + sponsorship letter",
+          "pass": true,
+          "detail": "proposal,guest_invitation,sponsorship_letter,publicity_post"
+        },
+        {
+          "id": "A11",
+          "title": "Off-campus -> risk assessment drafted, no venue task",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A12",
+          "title": "Chinese request -> Chinese plan and messages",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A13",
+          "title": "Chat \"move it to 6 Mar\" -> date, deadlines and tasks recomputed",
+          "pass": true,
+          "detail": "Done: updated date. Health is now 100/100."
+        },
+        {
+          "id": "A14",
+          "title": "Chat \"write the sponsorship letter\" -> document drafted",
+          "pass": true,
+          "detail": "Drafted \"Sponsorship Proposal – Hackathon\" (81 words). Open the Docs tab to edit it."
+        },
+        {
+          "id": "A15",
+          "title": "Chat \"300 people\" -> headcount updated and venue re-checked",
+          "pass": true,
+          "detail": "Done: updated attendees. Health is now 92/100."
+        },
+        {
+          "id": "A16",
+          "title": "Prohibited item -> blocking issue, plan not auto-approved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A17",
+          "title": "LLM unreachable -> falls back to the rule-based planner and still delivers a plan",
+          "pass": true,
+          "detail": "LLM error, switched to the rule-based planner: fetch failed"
+        }
+      ]
+    },
+    {
+      "name": "LLM agent loop (simulated model)",
+      "description": "A local fake OpenAI-compatible server plays a model that calls tools, passes a bad value, skips required steps and invents a number, to prove the guardrails work.",
+      "passed": 6,
+      "total": 6,
+      "metric": null,
+      "cases": [
+        {
+          "id": "L01",
+          "title": "Model drives the loop through function calls",
+          "pass": true,
+          "detail": "7 model calls"
+        },
+        {
+          "id": "L02",
+          "title": "parse_request reads the organiser's own words even if the model passes other text",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "L03",
+          "title": "Invalid value from the model (unknown venue id) is rejected by validation",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "L04",
+          "title": "Steps the model skipped are run by guardrails",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "L05",
+          "title": "AI draft that invents an amount is rejected and replaced by the checked template",
+          "pass": true,
+          "detail": "LLM draft rejected: amount RM 99999 is not in the plan"
+        },
+        {
+          "id": "L06",
+          "title": "Plan still waits for human approval",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "Document drafting and fact-checking",
+      "description": "Templates for 12 document types in 2 languages; AI drafts are rejected if they invent amounts or dates.",
+      "passed": 5,
+      "total": 5,
+      "metric": null,
+      "cases": [
+        {
+          "id": "D01",
+          "title": "All 12 document types x 2 languages render with the event's facts",
+          "pass": true,
+          "detail": "24/24"
+        },
+        {
+          "id": "D02",
+          "title": "Fact-check rejects an invented amount (RM 9,999)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "D03",
+          "title": "Fact-check rejects an invented date",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "D04",
+          "title": "Fact-check accepts the plan's own amounts and dates",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "D05",
+          "title": "Contains no real personal data (demo names are marked)",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "Campus matching & discovery",
+      "description": "Profile understanding (EN/ZH), explainable matching across events, opportunities, club roles and project slots, and club comparison.",
+      "passed": 9,
+      "total": 9,
+      "metric": null,
+      "cases": [
+        {
+          "id": "M01",
+          "title": "Free text -> programme, goals and skills",
+          "pass": true,
+          "detail": "{\"p\":\"accounting\",\"g\":[\"investment\",\"research\"],\"s\":[\"photography\"]}"
+        },
+        {
+          "id": "M02",
+          "title": "Chinese free text -> same profile",
+          "pass": true,
+          "detail": "{\"p\":\"accounting\",\"g\":[\"investment\",\"research\"],\"s\":[\"photography\"]}"
+        },
+        {
+          "id": "M03",
+          "title": "Accounting + investment goal: valuation competition and FIS research role in the top 3",
+          "pass": true,
+          "detail": "Junior Research Analyst – FIS research programme / Research assistant: student spending survey / Company Valuation Case Competition"
+        },
+        {
+          "id": "M04",
+          "title": "Photography skill surfaces a photographer / media crew slot",
+          "pass": true,
+          "detail": "Golden-hour Photowalk / Livestream crew & photographers – Futsal Final / Media Crew – Sports Club"
+        },
+        {
+          "id": "M05",
+          "title": "Every recommendation carries at least one reason",
+          "pass": true,
+          "detail": "9 results"
+        },
+        {
+          "id": "M06",
+          "title": "Closed opportunities and past events are never recommended",
+          "pass": true,
+          "detail": "closed: op16"
+        },
+        {
+          "id": "M07",
+          "title": "A role the student already applied for is pushed down",
+          "pass": true,
+          "detail": "not listed"
+        },
+        {
+          "id": "M08",
+          "title": "Friends' interest is used as a signal",
+          "pass": true,
+          "detail": "Inside an Investment Bank – alumni talk"
+        },
+        {
+          "id": "M09",
+          "title": "Club comparison: lightest load, best fit and recruiting status are computed correctly",
+          "pass": true,
+          "detail": "[{\"k\":\"lightest\",\"id\":\"photo\",\"v\":2},{\"k\":\"most_events\",\"id\":\"fis\",\"v\":6},{\"k\":\"best_rated\",\"id\":\"bcc\",\"v\":5},{\"k\":\"best_fit\",\"id\":\"fis\",\"v\":14},{\"k\":\"recruiting_now\",\"ids\":[\"fis\",\"photo\"]}]"
+        }
+      ]
+    },
+    {
+      "name": "Poster / post extraction",
+      "description": "Unstructured poster text -> structured event with organiser, time, venue, capacity, fee, deadline and link; duplicates and missing fields are flagged.",
+      "passed": 4,
+      "total": 4,
+      "metric": null,
+      "cases": [
+        {
+          "id": "X01",
+          "title": "All fields extracted from an English poster",
+          "pass": true,
+          "detail": "{\"title\":\"FinTech Night: AI in Investment Research\",\"clubId\":\"fis\",\"category\":\"social\",\"date\":\"2026-12-18\",\"start\":\"19:00\",\"end\":\"21:00\",\"venue\":\"Lecture Theatre\",\"capacity\":120,\"deadline\":\"2026-12-15"
+        },
+        {
+          "id": "X02",
+          "title": "Chinese poster",
+          "pass": true,
+          "detail": "{\"title\":\"摄影入门工作坊\",\"clubId\":\"photo\",\"category\":\"workshop\",\"date\":\"2026-12-20\",\"start\":\"14:00\",\"end\":\"17:00\",\"venue\":\"Library Discussion Area\",\"capacity\":30,\"deadline\":\"2026-12-18\",\"fee\":0,\"link\":null,\"tags\":[\"photography"
+        },
+        {
+          "id": "X03",
+          "title": "Re-posting an existing event is flagged as a duplicate",
+          "pass": true,
+          "detail": "Golden-hour Photowalk 1"
+        },
+        {
+          "id": "X04",
+          "title": "Missing date / time / venue are reported, not guessed",
+          "pass": true,
+          "detail": "date,start,venue"
+        }
+      ]
+    },
+    {
+      "name": "Talent network & inter-club resources",
+      "description": "Club-side search for people with skills, and matching club needs with other clubs' offers including two-way swaps.",
+      "passed": 6,
+      "total": 6,
+      "metric": null,
+      "cases": [
+        {
+          "id": "T01",
+          "title": "Need parsed: 2 photographers + 1 MC, this Saturday",
+          "pass": true,
+          "detail": "{\"roles\":[{\"tag\":\"photography\",\"count\":2},{\"tag\":\"hosting\",\"count\":1}],\"date\":\"2026-12-12\",\"start\":null,\"weekend\":true,\"evening\":false}"
+        },
+        {
+          "id": "T02",
+          "title": "Every candidate actually has the skill",
+          "pass": true,
+          "detail": "Aisha Rahman, Amir Hakim, Priya Nair, Arjun Pillai"
+        },
+        {
+          "id": "T03",
+          "title": "Top candidate is open to short gigs and free at weekends",
+          "pass": true,
+          "detail": "Aisha Rahman"
+        },
+        {
+          "id": "T04",
+          "title": "Students not taking short gigs rank below those who are",
+          "pass": true,
+          "detail": "0 not open"
+        },
+        {
+          "id": "T05",
+          "title": "Sports Club photo need matched to Photography Society with a two-way swap",
+          "pass": true,
+          "detail": "Photography Society (swap); Photography Society (swap); Computer Society; Film & Media Club"
+        },
+        {
+          "id": "T06",
+          "title": "Sponsor need matched to a club with sponsor contacts",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "Demand signals, club memory & CV",
+      "description": "Student wishes clustered into demand; BM25 search over club archives with citations; handover packs; CV bullets that use only recorded facts.",
+      "passed": 7,
+      "total": 7,
+      "metric": null,
+      "cases": [
+        {
+          "id": "W01",
+          "title": "Wishes clustered with the right counts (Excel 9, hiking 7, investing 6, video 5)",
+          "pass": true,
+          "detail": "data:9 outdoor:7 investment:6 video:5 gaming:3"
+        },
+        {
+          "id": "W02",
+          "title": "Strong-demand flag and suggested responders",
+          "pass": true,
+          "detail": "outdoor"
+        },
+        {
+          "id": "K01",
+          "title": "Memory search finds the right record first",
+          "pass": true,
+          "detail": "Jersey sponsor – how we got it (4.37)"
+        },
+        {
+          "id": "K02",
+          "title": "Answers quote the archive and cite sources",
+          "pass": true,
+          "detail": "Lessons: match-day operations; Vendors used"
+        },
+        {
+          "id": "K03",
+          "title": "No matching record -> says so instead of making something up",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "K04",
+          "title": "Handover pack compiles reports, lessons, sponsors, offers, needs and open collaborations",
+          "pass": true,
+          "detail": "{\"reports\":1,\"lessons\":1,\"sponsors\":1,\"vendors\":1}"
+        },
+        {
+          "id": "K05",
+          "title": "CV bullets only use numbers that are in the student's record",
+          "pass": true,
+          "detail": "7 bullets"
+        }
+      ]
+    },
+    {
+      "name": "Campus concierge agent (routing, guardrails, fallback)",
+      "description": "One chat box over the whole platform: intent routing in EN/ZH, the LLM tool loop against a simulated model, the guardrail, and fallback when the LLM fails.",
+      "passed": 6,
+      "total": 6,
+      "metric": "routing 18/18",
+      "cases": [
+        {
+          "id": "G01",
+          "title": "Intent routing on 18 EN/ZH questions",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "G02",
+          "title": "Planner mode answers with a data card and a trace",
+          "pass": true,
+          "detail": "Best fit for you: Finance & Investment Society"
+        },
+        {
+          "id": "G06",
+          "title": "\"This weekend\" searches return the coming week's events (EN and ZH)",
+          "pass": true,
+          "detail": "5 / 5"
+        },
+        {
+          "id": "G03",
+          "title": "LLM mode: the model calls a tool and the card comes from real data",
+          "pass": true,
+          "detail": "Aisha and Amir are the strongest photographers who are free on Saturday."
+        },
+        {
+          "id": "G04",
+          "title": "Guardrail: model answers from memory without a tool -> the archive search runs anyway",
+          "pass": true,
+          "detail": "ask_club_memory:guardrail"
+        },
+        {
+          "id": "G05",
+          "title": "LLM error -> rule-based planner answers, with a note",
+          "pass": true,
+          "detail": "LLM unavailable (LLM HTTP 500: boom), used the rule-based planner."
+        }
+      ]
+    },
+    {
+      "name": "Platform API (profiles, applications, inbox, club pages, photos)",
+      "description": "The write side of the platform called through the real /api/campus handlers: onboarding, profile editing, follows, applications and their status changes, invitations, notifications, club page editing, photo uploads, event reports and wishes.",
+      "passed": 17,
+      "total": 17,
+      "metric": null,
+      "cases": [
+        {
+          "id": "W01",
+          "title": "Seeded inbox: unread notifications plus computed 3-day reminders",
+          "pass": true,
+          "detail": "unread 4, kinds invite,application,new_event,question,reminder"
+        },
+        {
+          "id": "W02",
+          "title": "Mark all read clears the badge",
+          "pass": true,
+          "detail": "unread 0"
+        },
+        {
+          "id": "W03",
+          "title": "Profile edit keeps only known tags and availability values",
+          "pass": true,
+          "detail": "{\"skills\":[{\"tag\":\"design\",\"level\":3}],\"availability\":[\"weekend\"]}"
+        },
+        {
+          "id": "W04",
+          "title": "Profile bio with a phone number is refused (422)",
+          "pass": true,
+          "detail": "Please remove personal contact or ID details (phone, email, IC or card numbers) before posting."
+        },
+        {
+          "id": "W05",
+          "title": "Onboarding creates a student, switches persona, welcomes them and matches with reasons",
+          "pass": true,
+          "detail": "6 matches; top: Campus Hackathon 2026"
+        },
+        {
+          "id": "W06",
+          "title": "Following a club adds a \"club you follow\" reason and raises its events",
+          "pass": true,
+          "detail": "Winter Concert: Unplugged: -0.5 -> 1"
+        },
+        {
+          "id": "W07",
+          "title": "Club role application notifies the club; a duplicate is refused (409)",
+          "pass": true,
+          "detail": "You already applied for this role."
+        },
+        {
+          "id": "W08",
+          "title": "Applicant list carries an explainable fit score",
+          "pass": true,
+          "detail": "Aisha Rahman 35%, Amir Hakim 89%, Priya Nair 80%"
+        },
+        {
+          "id": "W09",
+          "title": "Club offer notifies the student; accepting joins the club and updates the member count",
+          "pass": true,
+          "detail": "members 210 -> 211"
+        },
+        {
+          "id": "W10",
+          "title": "Invite reaches the student inbox; accepting records experience and tells the club",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "W11",
+          "title": "Opportunity sign-up works once; duplicates and closed ones are refused",
+          "pass": true,
+          "detail": "Company Valuation Case Competition; closed: Sustainability ambassador"
+        },
+        {
+          "id": "W12",
+          "title": "\"Find teammates\" creates one team project with suggested people",
+          "pass": true,
+          "detail": "Equity research: Daniel Ong/Kai Yong; Accounting & numbers: Ravi Kumar; Financial modelling: Ravi Kumar; Presenter: Nurul Izzah/Sofia Hassan/Daniel Ong"
+        },
+        {
+          "id": "W13",
+          "title": "Photo upload accepts images only, and only after the event",
+          "pass": true,
+          "detail": "Upload a JPEG, PNG or WebP image. / Photos can be added after the event."
+        },
+        {
+          "id": "W14",
+          "title": "Event report is drafted from the data, saved to the archive and found by club memory",
+          "pass": true,
+          "detail": "Mid-Autumn Lantern Night 2026 – report; sources Mid-Autumn Lantern Night 2026 – report | Mid-Autumn night 2025"
+        },
+        {
+          "id": "W15",
+          "title": "Club page editing: intro and commitment saved, bad dates refused, roles added and removed",
+          "pass": true,
+          "detail": "Recruitment ends before it starts."
+        },
+        {
+          "id": "W16",
+          "title": "\"Me too\" counts a student once; a club response becomes a proposed event that cannot be registered yet",
+          "pass": true,
+          "detail": "video: 5 -> 6 -> 6"
+        },
+        {
+          "id": "W17",
+          "title": "Talent search recognises academic skills for project teammates",
+          "pass": true,
+          "detail": "data: Ravi Kumar/Daniel Ong/Kai Yong; research: ; investment: Daniel Ong/Kai Yong; finance: Ravi Kumar"
+        }
+      ]
+    },
+    {
+      "name": "Privacy (PNC) guard",
+      "description": "Public posts are blocked if they contain phone numbers, emails, IC or card numbers; the demo dataset itself contains none.",
+      "passed": 3,
+      "total": 3,
+      "metric": null,
+      "cases": [
+        {
+          "id": "P01",
+          "title": "Personal contact / ID details are blocked",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P02",
+          "title": "Ordinary event text is allowed",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "P03",
+          "title": "Demo dataset contains no phone numbers, emails or ID numbers",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "llmUsage": {
+    "calls": 10,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "errors": 2
+  }
+}

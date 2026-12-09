@@ -1,0 +1,8 @@
+node_modules/
+data/db.json
+data/db.json.tmp
+data/settings.json
+.env
+data/campus.json
+data/campus.json.tmp
+.claude/

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClubPilot Campus – AI agent for campus opportunities and clubs</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><circle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2.4'/><path d='M20 12l-2.4 5.6L12 20l2.4-5.6z' fill='white'/></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topnav" id="topbar">
+    <div class="tn-in">
+      <button class="iconbtn menu" data-c="menu" aria-label="Menu"><i data-ic="menu"></i></button>
+      <a class="brand" href="#/"><span class="logo"><i data-ic="compass"></i></span><span class="bn">ClubPilot</span></a>
+      <nav class="tn-links" id="side">
+        <a href="#/" data-nav="discover"><i data-ic="compass"></i><span data-i="nav_discover">Discover</span></a>
+        <a href="#/events" data-nav="events"><i data-ic="calendar"></i><span data-i="nav_events">Events</span></a>
+        <a href="#/clubs" data-nav="clubs"><i data-ic="users"></i><span data-i="nav_clubs">Clubs</span></a>
+        <a href="#/opps" data-nav="opps"><i data-ic="briefcase"></i><span data-i="nav_opps">Opportunities</span></a>
+        <a href="#/projects" data-nav="projects"><i data-ic="rocket"></i><span data-i="nav_projects">Projects</span></a>
+      </nav>
+      <div class="spacer"></div>
+      <button class="tn-search" data-c="palette" aria-label="Search"><i data-ic="search"></i><span data-i="search_ph">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="btn sm ai-btn" data-c="cpanel"><i data-ic="sparkles"></i><span data-i="ask_ai">Ask AI</span></button>
+      <div class="dd" id="ddClub">
+        <button class="tn-pill" data-c="dd" data-v="ddClub"><i data-ic="building"></i><span class="hide-s" data-i="nav_forclubs">For clubs</span><span class="cnt" id="hubCnt" hidden></span><i data-ic="chev-d"></i></button>
+        <div class="dd-menu">
+          <div class="dd-h" data-i="dd_club_h">Running a club? Tools for your committee</div>
+          <a href="#/hub" data-nav="hub"><span class="ic c1"><i data-ic="layout"></i></span><span><b data-i="nav_hub">Club Hub</b><small data-i="d_hub">Recruitment, club page, analytics</small></span></a>
+          <a href="#/talent" data-nav="talent"><span class="ic c2"><i data-ic="talent"></i></span><span><b data-i="nav_talent">Talent</b><small data-i="d_talent">Find photographers, MCs, designers</small></span></a>
+          <a href="#/network" data-nav="network"><span class="ic c3"><i data-ic="network"></i></span><span><b data-i="nav_network">Resources &amp; collabs</b><small data-i="d_network">Swap equipment, venues, sponsors</small></span></a>
+          <a href="#/wishes" data-nav="wishes"><span class="ic c4"><i data-ic="bulb"></i></span><span><b data-i="nav_wishes">Wish board</b><small data-i="d_wishes">What students are asking for</small></span></a>
+          <a href="#/planner" data-nav="planner"><span class="ic c5"><i data-ic="clipboard"></i></span><span><b data-i="nav_home">Event planner</b><small data-i="d_planner">A full event plan from one sentence</small></span></a>
+        </div>
+      </div>
+      <button class="iconbtn ghosty" data-c="notif" aria-label="Notifications"><i data-ic="bell"></i><span class="badge" id="nbadge" hidden></span></button>
+      <div class="dd" id="ddMe">
+        <button class="tn-me" data-c="dd" data-v="ddMe" aria-label="Me"><span id="meAv"></span><span class="cnt" id="meCnt" hidden></span></button>
+        <div class="dd-menu right wide">
+          <a href="#/me" data-nav="me" class="me-link"><span class="ic c1"><i data-ic="user"></i></span><span><b data-i="nav_me">Me</b><small data-i="d_me">Profile, inbox, applications, CV</small></span></a>
+          <div class="dd-sep"></div>
+          <div class="dd-h" data-i="dd_demo">Demo: switch who you are</div>
+          <div id="whoBox"></div>
+          <div class="dd-sep"></div>
+          <div class="row2">
+            <div class="lang"><button data-lang="en" title="English">EN</button><button data-lang="zh" title="中文">中文</button><button data-lang="ms" title="Bahasa Melayu">BM</button><button data-lang="ru" title="Русский">RU</button></div>
+            <a class="btn ghost sm" href="#/settings" data-nav="settings"><i data-ic="settings"></i><span data-i="nav_settings">Settings</span></a>
+          </div>
+          <span id="mode" class="pill"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="wrap-main">
+    <main id="app"></main>
+  </div>
+  <aside class="cpanel" id="cpanel" aria-label="Campus Concierge"></aside>
+  <aside class="drawer" id="drawer"></aside>
+  <canvas id="confetti"></canvas>
+  <script src="/i18n.js"></script>
+  <script src="/content-zh.js"></script>
+  <script src="/lang-ms.js"></script>
+  <script src="/lang-ru.js"></script>
+  <script src="/icons.js"></script>
+  <script src="/campus.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

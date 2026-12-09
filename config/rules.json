@@ -1,0 +1,320 @@
+{
+  "_notice": "SAMPLE RULES. These values are invented for the prototype and are NOT official XMUM / ECA policy. Replace them with the official rules (with permission from ECA) before any real use.",
+  "isSample": true,
+  "version": "sample-2026.12",
+  "currency": "RM",
+  "timezone": "Asia/Kuala_Lumpur",
+  "leadTimes": {
+    "proposal": {
+      "daysBefore": 14,
+      "en": "Submit event proposal to ECA",
+      "zh": "向 ECA 提交活动申请",
+      "ms": "Hantar kertas cadangan acara kepada ECA",
+      "ru": "Подать заявку на мероприятие в ECA"
+    },
+    "venue": {
+      "daysBefore": 10,
+      "en": "Book the venue",
+      "zh": "预订场地",
+      "ms": "Tempah tempat",
+      "ru": "Забронировать площадку"
+    },
+    "budgetApproval": {
+      "daysBefore": 10,
+      "en": "Get budget approved",
+      "zh": "预算获批",
+      "ms": "Dapatkan kelulusan bajet",
+      "ru": "Утвердить бюджет"
+    },
+    "publicity": {
+      "daysBefore": 7,
+      "en": "Get publicity materials approved",
+      "zh": "宣传物料审批",
+      "ms": "Dapatkan kelulusan bahan publisiti",
+      "ru": "Утвердить рекламные материалы"
+    },
+    "externalGuest": {
+      "daysBefore": 14,
+      "en": "Register external guests / speakers",
+      "zh": "登记校外嘉宾 / 讲者",
+      "ms": "Daftar tetamu / penceramah luar",
+      "ru": "Зарегистрировать внешних гостей / спикеров"
+    },
+    "riskAssessment": {
+      "daysBefore": 21,
+      "en": "Submit risk assessment (off-campus)",
+      "zh": "提交风险评估（校外活动）",
+      "ms": "Hantar penilaian risiko (luar kampus)",
+      "ru": "Подать оценку рисков (вне кампуса)"
+    },
+    "sponsorship": {
+      "daysBefore": 10,
+      "en": "Sign sponsorship agreement",
+      "zh": "签署赞助协议",
+      "ms": "Tandatangani perjanjian tajaan",
+      "ru": "Подписать спонсорское соглашение"
+    },
+    "foodVendor": {
+      "daysBefore": 5,
+      "en": "Confirm food vendor",
+      "zh": "确认餐饮供应商",
+      "ms": "Sahkan pembekal makanan",
+      "ru": "Подтвердить поставщика еды"
+    },
+    "registrationOpen": {
+      "daysBefore": 7,
+      "en": "Open registration",
+      "zh": "开放报名",
+      "ms": "Buka pendaftaran",
+      "ru": "Открыть запись"
+    }
+  },
+  "postEvent": {
+    "report": {
+      "daysAfter": 7,
+      "en": "Submit post-event report",
+      "zh": "提交活动总结报告",
+      "ms": "Hantar laporan selepas acara",
+      "ru": "Подать итоговый отчёт"
+    },
+    "claim": {
+      "daysAfter": 14,
+      "en": "Submit reimbursement claim",
+      "zh": "提交报销申请",
+      "ms": "Hantar tuntutan bayaran balik",
+      "ru": "Подать заявление на возмещение"
+    }
+  },
+  "budget": {
+    "advisorSignatureAbove": 500,
+    "ecaApprovalAbove": 2000,
+    "maxFoodPerPerson": 15,
+    "quotesRequiredAbove": 1000,
+    "contingencyPct": 10
+  },
+  "attendance": {
+    "safetyPlanAbove": 150
+  },
+  "time": {
+    "latestEnd": "22:00",
+    "earliestStart": "08:00"
+  },
+  "prohibited": [
+    {
+      "id": "alcohol",
+      "keywords": [
+        "alcohol",
+        "beer",
+        "wine",
+        "liquor",
+        "酒",
+        "啤酒",
+        "红酒"
+      ],
+      "en": "Alcohol",
+      "zh": "酒类",
+      "ms": "Alkohol",
+      "ru": "Алкоголь"
+    },
+    {
+      "id": "tobacco",
+      "keywords": [
+        "tobacco",
+        "cigarette",
+        "vape",
+        "烟",
+        "电子烟"
+      ],
+      "en": "Tobacco / vape",
+      "zh": "烟草 / 电子烟",
+      "ms": "Tembakau / vape",
+      "ru": "Табак / вейпы"
+    },
+    {
+      "id": "cashgift",
+      "keywords": [
+        "cash gift",
+        "cash prize to committee",
+        "红包给干部"
+      ],
+      "en": "Cash gifts to committee members",
+      "zh": "给干部的现金礼物",
+      "ms": "Hadiah wang tunai kepada ahli jawatankuasa",
+      "ru": "Денежные подарки членам команды"
+    },
+    {
+      "id": "gambling",
+      "keywords": [
+        "gambling",
+        "betting",
+        "lottery",
+        "赌",
+        "彩票"
+      ],
+      "en": "Gambling / lottery",
+      "zh": "赌博 / 彩票",
+      "ms": "Perjudian / loteri",
+      "ru": "Азартные игры / лотереи"
+    },
+    {
+      "id": "fireworks",
+      "keywords": [
+        "fireworks",
+        "firecracker",
+        "烟花",
+        "鞭炮"
+      ],
+      "en": "Fireworks",
+      "zh": "烟花爆竹",
+      "ms": "Bunga api",
+      "ru": "Фейерверки"
+    }
+  ],
+  "receipt": {
+    "requiredFields": [
+      "vendor",
+      "date",
+      "total"
+    ],
+    "claimWindowDaysAfterEvent": 14,
+    "earliestDaysBeforeEvent": 30
+  },
+  "venues": [
+    {
+      "id": "lt",
+      "en": "Lecture Theatre (sample)",
+      "zh": "阶梯教室（示例）",
+      "capacity": 200,
+      "aliases": [
+        "lecture theatre",
+        "lecture theater",
+        "lecture hall",
+        "lt",
+        "阶梯教室",
+        "报告厅"
+      ],
+      "suits": [
+        "talk",
+        "workshop",
+        "competition",
+        "performance",
+        "other",
+        "recruitment"
+      ],
+      "ms": "Dewan Kuliah (contoh)",
+      "ru": "Лекционный зал (пример)"
+    },
+    {
+      "id": "room",
+      "en": "Seminar Room (sample)",
+      "zh": "研讨室（示例）",
+      "capacity": 40,
+      "aliases": [
+        "seminar room",
+        "classroom",
+        "tutorial room",
+        "研讨室",
+        "教室"
+      ],
+      "suits": [
+        "workshop",
+        "talk",
+        "social",
+        "other",
+        "competition"
+      ],
+      "ms": "Bilik Seminar (contoh)",
+      "ru": "Семинарская (пример)"
+    },
+    {
+      "id": "hall",
+      "en": "Multipurpose Hall (sample)",
+      "zh": "多功能厅（示例）",
+      "capacity": 400,
+      "aliases": [
+        "multipurpose hall",
+        "main hall",
+        "hall",
+        "多功能厅",
+        "大厅",
+        "礼堂"
+      ],
+      "suits": [
+        "performance",
+        "cultural",
+        "competition",
+        "social",
+        "recruitment",
+        "charity",
+        "talk",
+        "workshop",
+        "other"
+      ],
+      "ms": "Dewan Serbaguna (contoh)",
+      "ru": "Многофункциональный зал (пример)"
+    },
+    {
+      "id": "sport",
+      "en": "Sports Complex (sample)",
+      "zh": "体育馆（示例）",
+      "capacity": 300,
+      "aliases": [
+        "sports complex",
+        "sports hall",
+        "gym",
+        "court",
+        "stadium",
+        "体育馆",
+        "球场",
+        "运动场"
+      ],
+      "suits": [
+        "sports"
+      ],
+      "ms": "Kompleks Sukan (contoh)",
+      "ru": "Спорткомплекс (пример)"
+    },
+    {
+      "id": "lib",
+      "en": "Library Discussion Area (sample)",
+      "zh": "图书馆讨论区（示例）",
+      "capacity": 30,
+      "aliases": [
+        "library",
+        "图书馆"
+      ],
+      "suits": [
+        "workshop",
+        "talk",
+        "other"
+      ],
+      "ms": "Ruang Perbincangan Perpustakaan (contoh)",
+      "ru": "Зона обсуждений в библиотеке (пример)"
+    },
+    {
+      "id": "plaza",
+      "en": "Outdoor Plaza (sample)",
+      "zh": "户外广场（示例）",
+      "capacity": 500,
+      "aliases": [
+        "plaza",
+        "outdoor",
+        "lawn",
+        "field",
+        "广场",
+        "草坪",
+        "户外"
+      ],
+      "suits": [
+        "recruitment",
+        "cultural",
+        "charity",
+        "social",
+        "sports",
+        "performance"
+      ],
+      "ms": "Plaza Luar (contoh)",
+      "ru": "Открытая площадь (пример)"
+    }
+  ]
+}

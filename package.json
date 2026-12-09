@@ -1,0 +1,14 @@
+{
+  "name": "clubpilot",
+  "version": "5.0.0",
+  "description": "ClubPilot Campus - AI agents that match students with campus opportunities and help clubs plan events, share resources and keep their knowledge.",
+  "main": "server.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run.js",
+    "eval:llm": "node tests/run.js --llm"
+  }
+}
